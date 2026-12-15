@@ -1,0 +1,5103 @@
+<!doctype html>
+<html lang="id" data-group="1">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f9">
+  <title>Dex bunpo · Minna no Nihongo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Noto+Sans+JP:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #f4f6f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --accent-text: #1e40af;
+      --soft: #eff6ff;
+      --wash: #bfdbfe;
+      --curve: cubic-bezier(.22, 1, .36, 1);
+      font-family: 'Plus Jakarta Sans', 'Noto Sans JP', system-ui, sans-serif;
+    }
+    :root[data-group="2"] { --accent: #059669; --accent-dark: #047857; --accent-text: #065f46; --soft: #ecfdf5; --wash: #a7f3d0; }
+    :root[data-group="3"] { --accent: #d97706; --accent-dark: #b45309; --accent-text: #92400e; --soft: #fffbeb; --wash: #fde68a; }
+    :root[data-group="4"] { --accent: #7c3aed; --accent-dark: #6d28d9; --accent-text: #5b21b6; --soft: #f5f3ff; --wash: #ddd6fe; }
+    :root[data-group="5"] { --accent: #e11d48; --accent-dark: #be123c; --accent-text: #9f1239; --soft: #fff1f2; --wash: #fecdd3; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--background); color: var(--text); min-height: 100dvh;
+      display: flex; flex-direction: column; overflow-x: clip; overscroll-behavior-x: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: default; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    [hidden] { display: none !important; }
+    [lang="ja"] { font-family: 'Noto Sans JP', sans-serif; }
+    h1, h2, p, dd { margin: 0; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+    .site-header {
+      position: sticky; top: 0; z-index: 2; background: #fffffff5;
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
+    }
+    .header-inner, main { width: min(100% - 32px, 480px); margin-inline: auto; }
+    .header-inner { display: grid; gap: 6px; padding-block: 10px 8px; }
+    .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 8px; }
+    .brand-mark {
+      display: grid; place-items: center; width: 29px; height: 29px; border-radius: 8px;
+      color: white; background: var(--accent-dark); font-size: 14px; font-weight: 800;
+      transition: background .24s ease;
+    }
+    .brand h1 { font-size: .89rem; line-height: 1.15; font-weight: 800; }
+    .brand p { margin-top: 2px; font-size: .66rem; font-weight: 600; color: var(--muted); }
+    .reading-controls { display: flex; flex: none; align-items: center; gap: 6px; }
+    .reading-controls input:focus-visible + .romaji-control { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .romaji-control {
+      display: inline-flex; align-items: center; gap: 6px; min-height: 31px; padding: 4px 9px;
+      border-radius: 8px; border: 1px solid #a7f3d0; background: #ecfdf5; color: #065f46;
+      font-size: .7rem; font-weight: 800; cursor: pointer;
+    }
+    .romaji-control::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #10b981; }
+    .romaji-toggle input:checked + .romaji-control { background: #f1f5f9; border-color: var(--border); color: var(--muted); }
+    .romaji-toggle input:checked + .romaji-control::before { background: #94a3b8; }
+    .kana-toggle .romaji-control { background: #f1f5f9; border-color: var(--border); color: var(--muted); }
+    .kana-toggle .romaji-control::before { background: #94a3b8; }
+    .kana-toggle input:checked + .romaji-control {
+      background: var(--soft); border-color: var(--wash); color: var(--accent-text);
+    }
+    .kana-toggle input:checked + .romaji-control::before { background: var(--accent-dark); }
+    .brand-mark.kana { font-size: 11px; }
+    .pill-row { display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 3px; margin-inline: -3px; }
+    .pill-row::-webkit-scrollbar { display: none; }
+    .pill-row button {
+      flex: none; min-height: 31px; padding: 5px 10px; border: 1px solid transparent; border-radius: 10px;
+      font-size: .71rem; font-weight: 800; color: var(--muted); background: #f1f5f9;
+      transition: color .18s ease, background .18s ease, border-color .18s ease;
+    }
+    .pill-row button:hover { background: #e2e8f0; }
+    .pill-row button[aria-pressed="true"] { color: white; background: var(--accent-dark); }
+    .chapter-pills button {
+      min-height: 29px; padding: 4px 9px; border-radius: 8px; border-color: var(--border); background: white;
+    }
+    .chapter-pills button[aria-current="true"] { color: var(--accent-text); background: var(--soft); border-color: var(--wash); }
+    .chapter-pills button.empty { color: #475569; border-style: dashed; background: #f8fafc; }
+    .chapter-pills button.empty[aria-current="true"] { border-color: var(--accent-dark); background: var(--soft); color: var(--accent-text); }
+
+    main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-block: 20px; }
+    .card-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 3px 10px; }
+    .phase-line { display: flex; align-items: center; gap: 6px; font-size: .73rem; font-weight: 800; }
+    .phase-line b { color: var(--accent-text); }
+    .phase-line i { color: #64748b; font-style: normal; }
+    .progress-track { display: flex; gap: 5px; }
+    .progress-track span { width: 8px; height: 5px; border-radius: 6px; background: #cbd5e1; transition: width .22s var(--curve), background .22s ease; }
+    .progress-track .filled { background: var(--accent); }
+    .progress-track .current { width: 24px; }
+    .deck-stack { position: relative; padding-bottom: 16px; isolation: isolate; }
+    .deck-stack::before, .deck-stack::after {
+      content: ''; position: absolute; z-index: -1; border: 1px solid var(--border);
+      border-radius: 24px; background: white;
+    }
+    .deck-stack::before { inset: 6px 20px 0; opacity: .55; }
+    .deck-stack::after { inset: 4px 10px 7px; opacity: .8; }
+    .deck {
+      position: relative; min-height: 455px; display: flex; flex-direction: column;
+      background: white; border: 1px solid var(--border); border-radius: 24px; overflow: hidden;
+      box-shadow: 0 20px 35px -12px #0f172a1f, 0 4px 12px -2px #0f172a0d;
+      touch-action: pan-y pinch-zoom; user-select: none;
+      scroll-margin-top: 151px; transform-origin: center;
+    }
+    .card-body { flex: 1; display: flex; flex-direction: column; padding: 22px; }
+    .card-body > div { flex: 1; display: flex; flex-direction: column; }
+    .card-exit { position: absolute; z-index: 1; top: 0; inset-inline: 0; margin: 0; pointer-events: none; }
+    .card-enter { animation: card-enter .24s var(--curve) .105s both; }
+    @keyframes card-enter { from { opacity: 0; transform: translateX(var(--incoming)); } to { opacity: 1; transform: translateX(0); } }
+
+    .cover-top, .list-top, .topic-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .group, .pattern-index {
+      display: inline-flex; align-items: center; border-radius: 999px; padding: 5px 10px;
+      background: var(--soft); color: var(--accent-text); font-size: .68rem; font-weight: 800;
+    }
+    .completion { text-align: right; color: var(--muted); font-size: .7rem; font-weight: 800; }
+    .cover { flex: 1; display: flex; flex-direction: column; }
+    .cover-copy {
+      display: grid; justify-items: center; align-content: center; gap: 9px; flex: 1; padding: 22px 0;
+      text-align: center;
+    }
+    .cover-number {
+      display: grid; place-items: center; width: 80px; height: 80px; border-radius: 24px;
+      background: var(--accent-dark); color: white; font-size: 1.8rem; font-weight: 800;
+      box-shadow: 0 5px 10px #0f172a1c;
+    }
+    .chapter-number {
+      color: var(--accent-text); text-transform: uppercase; letter-spacing: .13em;
+      font-size: .74rem; font-weight: 800; margin-top: 5px;
+    }
+    .cover h2 { font-size: clamp(1.4rem, 5.8vw, 1.86rem); line-height: 1.18; letter-spacing: -.04em; font-weight: 800; }
+    .cover-description { max-width: 36ch; color: var(--muted); font-size: .83rem; line-height: 1.6; }
+    .pattern-count {
+      padding: 6px 12px; margin-top: 4px; border: 1px solid var(--border); border-radius: 999px;
+      background: #f1f5f9; color: #334155; font-size: .75rem; font-weight: 800;
+    }
+    .primary, .back-link {
+      min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 12px; border: 1px solid transparent; font-size: .79rem; font-weight: 800;
+    }
+    .primary {
+      color: white; background: var(--accent-dark); border-radius: 15px; width: 100%;
+      transition: filter .18s ease, transform .18s var(--curve);
+    }
+    .primary:hover { filter: brightness(.91); }
+    .primary:active, .arrow:active, .pattern-row:active { transform: scale(.99); }
+    .back-link { border-radius: 9px; background: #f8fafc; border-color: var(--border); color: #334155; min-height: 35px; }
+    .back-link:hover { background: var(--soft); border-color: var(--wash); }
+    .section-title { font-size: 1.16rem; line-height: 1.35; letter-spacing: -.025em; font-weight: 800; overflow-wrap: anywhere; }
+    .section-help { margin-top: 3px; color: var(--muted); font-size: .75rem; line-height: 1.6; }
+    .patterns, .examples { padding: 0; margin: 13px 0 0; list-style: none; display: grid; gap: 8px; }
+    .pattern-row {
+      display: grid; grid-template-columns: 28px minmax(0, 1fr) 20px; align-items: center; gap: 10px;
+      width: 100%; text-align: left; padding: 10px 11px; border: 1px solid var(--border); border-radius: 15px;
+      background: #f8fafc; color: var(--text); transition: background .18s ease, border-color .18s ease, transform .18s var(--curve);
+    }
+    .pattern-row.is-done { background: #ecfdf5; border-color: #a7f3d0; }
+    .pattern-row:hover { background: white; border-color: var(--wash); }
+    .row-number {
+      display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--border); border-radius: 10px;
+      background: white; color: #334155; font-size: .72rem; font-weight: 800;
+    }
+    .row-number.done { color: white; background: #047857; border-color: #047857; }
+    .row-label { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+    .row-label strong { font-size: .87rem; line-height: 1.45; }
+    .row-label small { color: var(--muted); font-size: .71rem; font-weight: 700; }
+    .row-end { display: grid; place-items: center; color: var(--accent-text); }
+    .row-end svg, .primary svg, .arrow svg, .back-link svg { width: 16px; height: 16px; flex: none; }
+    .topic .section-title { margin-top: 9px; font-size: clamp(1.15rem, 5vw, 1.55rem); }
+    .notes { display: grid; gap: 10px; margin: 13px 0 0; }
+    .note, .example { padding: 11px 13px; border: 1px solid var(--border); border-radius: 15px; background: #f8fafc; }
+    .note:nth-child(2) { background: var(--soft); border-color: var(--wash); }
+    .note:nth-child(3) { background: #fffbeb; border-color: #fde68a; }
+    .note dt, .example-tag {
+      color: #475569; font-weight: 800; font-size: .65rem; line-height: 1.4;
+      margin-bottom: 4px; text-transform: uppercase; letter-spacing: .055em;
+    }
+    .note:nth-child(2) dt { color: var(--accent-text); }
+    .note:nth-child(3) dt { color: #92400e; }
+    .note dd { font-size: .79rem; line-height: 1.65; font-weight: 650; overflow-wrap: anywhere; }
+    .note:first-child dd { font-family: 'JetBrains Mono', 'Noto Sans JP', monospace; font-weight: 700; }
+    .example [lang="ja"] { font-size: .98rem; line-height: 1.85; font-weight: 800; overflow-wrap: anywhere; }
+    mark {
+      color: var(--accent-text); background: var(--soft); padding: 0 3px;
+      border-bottom: 2px solid var(--accent); border-radius: 4px; white-space: nowrap;
+    }
+    .romaji { color: var(--muted); font-size: .72rem; margin-top: 4px; line-height: 1.5; font-weight: 600; }
+    .translation { font-size: .77rem; font-weight: 700; margin-top: 6px; padding-top: 5px; border-top: 1px solid var(--border); line-height: 1.55; }
+    .card-actions { margin-top: auto; padding-top: 13px; }
+
+    .deck-nav { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-top: 4px; }
+    .arrow {
+      min-height: 41px; padding: 7px 11px; border: 1px solid var(--border); border-radius: 13px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      background: white; color: #334155; font-size: .69rem; font-weight: 800;
+      transition: transform .18s var(--curve), background .18s ease;
+    }
+    .arrow:not(:disabled):hover { background: var(--soft); border-color: var(--wash); }
+    .arrow:disabled { color: #64748b; background: #f1f5f9; }
+    .nav-hint { text-align: center; color: var(--muted); font-size: .66rem; line-height: 1.45; }
+    .source { text-align: center; margin-top: 13px; font-size: .68rem; line-height: 1.55; }
+    .source a { color: var(--accent-text); text-underline-offset: 3px; }
+
+    @media (max-width: 520px) {
+      .deck { min-height: 430px; }
+      .card-body { padding: 17px; }
+      .nav-hint { display: none; }
+    }
+    @media (max-width: 360px) {
+      .header-inner, main { width: calc(100% - 24px); }
+      .pill-row { gap: 4px; }
+      .pill-row button { padding-inline: 7px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-row">
+        <div class="brand">
+          <span class="brand-mark" lang="ja" aria-hidden="true">文</span>
+          <div>
+            <h1>Dex bunpo</h1>
+            <p>Minna no Nihongo I</p>
+          </div>
+        </div>
+        <div class="reading-controls">
+          <label class="romaji-toggle">
+            <input class="sr-only" id="hide-romaji" type="checkbox" role="switch" aria-label="Sembunyikan Romaji">
+            <span class="romaji-control" aria-hidden="true">Romaji</span>
+          </label>
+          <label class="kana-toggle">
+            <input class="sr-only" id="show-kana" type="checkbox" role="switch" aria-label="Tampilkan Kana">
+            <span class="romaji-control" aria-hidden="true">Kana</span>
+          </label>
+        </div>
+      </div>
+      <div class="pill-row" id="group-pills" role="group" aria-label="Kelompok bab"></div>
+      <div class="pill-row chapter-pills" id="chapter-pills" role="group" aria-label="Pilih bab"></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="card-meta">
+      <div class="phase-line" id="phase-line" aria-hidden="true"><span></span><i>·</i><b></b></div>
+      <div class="progress-track" id="progress" role="progressbar" aria-label="Posisi kartu" aria-valuemin="1" aria-valuemax="4">
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <div class="deck-stack">
+      <section class="deck" id="deck" aria-labelledby="card-title">
+        <div class="card-body" id="card-body"></div>
+      </section>
+    </div>
+
+    <nav class="deck-nav" aria-label="Navigasi kartu">
+      <button class="arrow" id="previous" type="button" aria-label="Kartu sebelumnya"></button>
+      <p class="nav-hint" id="nav-hint">Geser kartu atau gunakan tombol panah</p>
+      <button class="arrow" id="next" type="button" aria-label="Kartu berikutnya"></button>
+    </nav>
+    <p class="source"><a href="https://drive.google.com/file/d/1AJalcaFVwx-pvVlzdEQk1H2chf7yg58Z/view" target="_blank" rel="noopener noreferrer">Buku sumber · Minna no Nihongo I, Edisi 2</a></p>
+    <p class="sr-only" id="announcement" role="status"></p>
+  </main>
+
+  <!-- Tambahkan pola pada array patterns sesuai contoh Bab 1–25. Gunakan [teks] untuk sorotan Jepang dan objek kana untuk versi bacaan tiap teks berkanji. -->
+  <script type="application/json" id="chapter-data">
+[
+  {
+    "number": 1,
+    "title": "Perkenalan & Identitas",
+    "description": "Kenalkan diri, sebutkan identitas, dan ajukan pertanyaan sederhana.",
+    "patterns": [
+      {
+        "id": "1-1",
+        "pattern": "N₁ は N₂ です",
+        "meaning": "Menyatakan identitas",
+        "formula": "Topik + は + kata benda + です",
+        "point": "Pakai pola ini untuk menyatakan nama, asal, atau pekerjaan dengan sopan.",
+        "tip": "は menandai topik dan dibaca wa. です menutup kalimat dengan sopan.",
+        "examples": [
+          {
+            "japanese": "わたし[は] アナ[です]。",
+            "romaji": "Watashi wa Ana desu.",
+            "translation": "Saya Ana."
+          },
+          {
+            "japanese": "父[は] 医者[です]。",
+            "romaji": "Chichi wa isha desu.",
+            "translation": "Ayah saya dokter.",
+            "kana": {
+              "japanese": "ちち[は] いしゃ[です]。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "1-2",
+        "pattern": "N₁ は N₂ じゃありません",
+        "meaning": "Menyatakan “bukan”",
+        "formula": "Topik + は + kata benda + じゃありません／ではありません",
+        "point": "Ganti です dengan じゃありません untuk bilang “bukan”.",
+        "tip": "Untuk tulisan atau situasi resmi, gunakan ではありません. は di situ tetap dibaca wa.",
+        "examples": [
+          {
+            "japanese": "わたしは 先生[じゃありません]。",
+            "romaji": "Watashi wa sensei ja arimasen.",
+            "translation": "Saya bukan guru.",
+            "kana": {
+              "japanese": "わたしは せんせい[じゃありません]。"
+            }
+          },
+          {
+            "japanese": "木村さんは 学生[ではありません]。",
+            "romaji": "Kimura-san wa gakusei de wa arimasen.",
+            "translation": "Kimura bukan mahasiswa.",
+            "kana": {
+              "japanese": "きむらさんは がくせい[ではありません]。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "1-3",
+        "pattern": "N₁ は N₂ ですか",
+        "meaning": "Bertanya dengan sopan",
+        "formula": "Topik + は + kata benda / kata tanya + ですか",
+        "point": "Tambahkan か di akhir untuk bertanya. Intonasinya biasanya naik.",
+        "tip": "Jawab pertanyaan ya/tidak dengan はい atau いいえ. Untuk bertanya “siapa”, isi bagian yang ditanya dengan だれ atau どなた.",
+        "examples": [
+          {
+            "japanese": "林さんは 先生です[か]。",
+            "romaji": "Hayashi-san wa sensei desu ka.",
+            "translation": "Apakah Hayashi seorang guru?",
+            "kana": {
+              "japanese": "はやしさんは せんせいです[か]。"
+            }
+          },
+          {
+            "japanese": "あの 人は だれです[か]。",
+            "romaji": "Ano hito wa dare desu ka.",
+            "translation": "Siapa orang itu?",
+            "kana": {
+              "japanese": "あの ひとは だれです[か]。"
+            }
+          },
+          {
+            "japanese": "鈴木さんは 学生です[か]。 ― いいえ、会社員です。",
+            "romaji": "Suzuki-san wa gakusei desu ka. — Iie, kaishain desu.",
+            "translation": "Apakah Suzuki mahasiswa? — Bukan, dia karyawan.",
+            "kana": {
+              "japanese": "すずきさんは がくせいです[か]。 ― いいえ、かいしゃいんです。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "1-4",
+        "pattern": "N も",
+        "meaning": "Menyatakan “juga”",
+        "formula": "Topik tambahan + も + kata benda + です",
+        "point": "Pakai も saat keterangan yang sama berlaku untuk topik lain.",
+        "tip": "Ganti は dengan も pada topik yang ingin kamu tambahkan.",
+        "examples": [
+          {
+            "japanese": "姉は 学生です。わたし[も] 学生です。",
+            "romaji": "Ane wa gakusei desu. Watashi mo gakusei desu.",
+            "translation": "Kakak saya mahasiswa. Saya juga mahasiswa.",
+            "kana": {
+              "japanese": "あねは がくせいです。わたし[も] がくせいです。"
+            }
+          },
+          {
+            "japanese": "山田さんは 医者です。林さん[も] 医者です。",
+            "romaji": "Yamada-san wa isha desu. Hayashi-san mo isha desu.",
+            "translation": "Yamada dokter. Hayashi juga dokter.",
+            "kana": {
+              "japanese": "やまださんは いしゃです。はやしさん[も] いしゃです。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "1-5",
+        "pattern": "N₁ の N₂",
+        "meaning": "Menyebut afiliasi",
+        "formula": "Nama instansi + の + pekerjaan／status",
+        "point": "Hubungkan dua kata benda dengan の untuk menyebut instansi tempat seseorang bekerja atau belajar.",
+        "tip": "Letakkan nama instansi di depan の, lalu status orangnya di belakang.",
+        "examples": [
+          {
+            "japanese": "田中さんは ABC[の] 社員です。",
+            "romaji": "Tanaka-san wa ABC no shain desu.",
+            "translation": "Tanaka karyawan ABC.",
+            "kana": {
+              "japanese": "たなかさんは ABC[の] しゃいんです。"
+            }
+          },
+          {
+            "japanese": "わたしは さくら大学[の] 学生です。",
+            "romaji": "Watashi wa Sakura Daigaku no gakusei desu.",
+            "translation": "Saya mahasiswa Universitas Sakura.",
+            "kana": {
+              "japanese": "わたしは さくらだいがく[の] がくせいです。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "1-6",
+        "pattern": "名前 ＋ さん",
+        "meaning": "Menyapa dengan sopan",
+        "formula": "Nama orang lain + さん",
+        "point": "Tambahkan さん setelah nama orang lain untuk menyapa atau menyebutnya dengan sopan.",
+        "tip": "Pakai nama + さん saat sudah tahu namanya. Untuk nama sendiri, cukup sebut namanya.",
+        "examples": [
+          {
+            "japanese": "田中[さん]、おはようございます。",
+            "romaji": "Tanaka-san, ohayou gozaimasu.",
+            "translation": "Selamat pagi, Pak/Bu Tanaka.",
+            "kana": {
+              "japanese": "たなか[さん]、おはようございます。"
+            }
+          },
+          {
+            "japanese": "あの 方は 山田[さん]です。",
+            "romaji": "Ano kata wa Yamada-san desu.",
+            "translation": "Beliau Pak/Bu Yamada.",
+            "kana": {
+              "japanese": "あの かたは やまだ[さん]です。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "なまえ ＋ さん"
+        }
+      }
+    ]
+  },
+  {
+    "number": 2,
+    "title": "Benda & Kepemilikan",
+    "description": "Tunjuk barang di sekitarmu dan tanyakan siapa pemiliknya.",
+    "patterns": [
+      {
+        "id": "2-1",
+        "pattern": "これ／それ／あれ",
+        "meaning": "Menunjuk “ini” atau “itu”",
+        "formula": "これ／それ／あれ + は + kata benda + です",
+        "point": "Pakai ketiganya untuk menunjuk benda tanpa menyebut namanya.",
+        "tip": "これ dekat kamu yang bicara, それ dekat lawan bicara, dan あれ jauh dari kalian berdua.",
+        "examples": [
+          {
+            "japanese": "[これ]は ノートです。",
+            "romaji": "Kore wa nooto desu.",
+            "translation": "Ini buku catatan."
+          },
+          {
+            "japanese": "[それ]は ペンですか。",
+            "romaji": "Sore wa pen desu ka.",
+            "translation": "Apakah itu pulpen?"
+          },
+          {
+            "japanese": "[あれ]は 時計です。",
+            "romaji": "Are wa tokei desu.",
+            "translation": "Itu jam.",
+            "kana": {
+              "japanese": "[あれ]は とけいです。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "2-2",
+        "pattern": "この／その／あの ＋ N",
+        "meaning": "Menunjuk benda tertentu",
+        "formula": "この／その／あの + kata benda",
+        "point": "Pakai bentuk ini saat nama benda ikut disebut, misalnya “buku ini”.",
+        "tip": "Kata benda langsung mengikuti kata tunjuk. Aturan jaraknya sama dengan これ／それ／あれ.",
+        "examples": [
+          {
+            "japanese": "[この] ノートは わたしのです。",
+            "romaji": "Kono nooto wa watashi no desu.",
+            "translation": "Buku catatan ini milik saya."
+          },
+          {
+            "japanese": "[その] ペンは 田中さんのですか。",
+            "romaji": "Sono pen wa Tanaka-san no desu ka.",
+            "translation": "Apakah pulpen itu milik Tanaka?",
+            "kana": {
+              "japanese": "[その] ペンは たなかさんのですか。"
+            }
+          },
+          {
+            "japanese": "[あの] 時計は 日本のです。",
+            "romaji": "Ano tokei wa Nihon no desu.",
+            "translation": "Jam yang di sana itu buatan Jepang.",
+            "kana": {
+              "japanese": "[あの] とけいは にほんのです。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "2-3",
+        "pattern": "そうです",
+        "meaning": "Menjawab “ya, betul”",
+        "formula": "はい、そうです。／いいえ、違います。",
+        "point": "Pakai はい、そうです untuk membenarkan tebakan dalam pertanyaan tentang benda atau identitas.",
+        "tip": "Untuk jawaban “bukan”, gunakan いいえ、違います atau langsung beri jawaban yang benar.",
+        "examples": [
+          {
+            "japanese": "それは 手帳ですか。 ― はい、[そうです]。",
+            "romaji": "Sore wa techou desu ka. — Hai, sou desu.",
+            "translation": "Apakah itu agenda? — Ya, betul.",
+            "kana": {
+              "japanese": "それは てちょうですか。 ― はい、[そうです]。"
+            }
+          },
+          {
+            "japanese": "あれは テレビですか。 ― いいえ、[違います]。",
+            "romaji": "Are wa terebi desu ka. — Iie, chigaimasu.",
+            "translation": "Apakah itu televisi? — Bukan.",
+            "kana": {
+              "japanese": "あれは テレビですか。 ― いいえ、[ちがいます]。"
+            }
+          }
+        ],
+        "kana": {
+          "formula": "はい、そうです。／いいえ、ちがいます。",
+          "tip": "Untuk jawaban “bukan”, gunakan いいえ、ちがいます atau langsung beri jawaban yang benar."
+        }
+      },
+      {
+        "id": "2-4",
+        "pattern": "～か、～か",
+        "meaning": "Menanyakan pilihan",
+        "formula": "Pilihan A + ですか、pilihan B + ですか",
+        "point": "Bubuhkan か pada setiap pilihan untuk bertanya “yang mana?”.",
+        "tip": "Jawab dengan menyebut pilihan yang benar.",
+        "examples": [
+          {
+            "japanese": "これは ペンです[か]、鉛筆です[か]。",
+            "romaji": "Kore wa pen desu ka, enpitsu desu ka.",
+            "translation": "Ini pulpen atau pensil?",
+            "kana": {
+              "japanese": "これは ペンです[か]、えんぴつです[か]。"
+            }
+          },
+          {
+            "japanese": "それは 本です[か]、雑誌です[か]。 ― 雑誌です。",
+            "romaji": "Sore wa hon desu ka, zasshi desu ka. — Zasshi desu.",
+            "translation": "Itu buku atau majalah? — Majalah.",
+            "kana": {
+              "japanese": "それは ほんです[か]、ざっしです[か]。 ― ざっしです。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "2-5",
+        "pattern": "N₁ の N₂",
+        "meaning": "Menyatakan pemilik atau topik",
+        "formula": "Pemilik／topik + の + nama benda",
+        "point": "Pakai の untuk bilang benda itu milik siapa atau isinya tentang apa.",
+        "tip": "Pemilik atau topiknya ada sebelum の.",
+        "examples": [
+          {
+            "japanese": "これは 山田さん[の] 鉛筆です。",
+            "romaji": "Kore wa Yamada-san no enpitsu desu.",
+            "translation": "Ini pensil milik Yamada.",
+            "kana": {
+              "japanese": "これは やまださん[の] えんぴつです。"
+            }
+          },
+          {
+            "japanese": "それは 英語[の] 雑誌です。",
+            "romaji": "Sore wa eigo no zasshi desu.",
+            "translation": "Itu majalah bahasa Inggris.",
+            "kana": {
+              "japanese": "それは えいご[の] ざっしです。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "2-6",
+        "pattern": "N ＋ の",
+        "meaning": "Menggantikan nama benda",
+        "formula": "Pemilik + の + です",
+        "point": "Kalau bendanya sudah jelas, cukup sebut pemilik + の, seperti “punya saya”.",
+        "tip": "Pakai bentuk ini untuk benda. Untuk orang, tetap sebut kata seperti 社員 (karyawan).",
+        "examples": [
+          {
+            "japanese": "その 時計は わたし[の]です。",
+            "romaji": "Sono tokei wa watashi no desu.",
+            "translation": "Jam itu punya saya.",
+            "kana": {
+              "japanese": "その とけいは わたし[の]です。"
+            }
+          },
+          {
+            "japanese": "あの かばんは だれ[の]ですか。 ― 林さん[の]です。",
+            "romaji": "Ano kaban wa dare no desu ka. — Hayashi-san no desu.",
+            "translation": "Tas itu punya siapa? — Punya Hayashi.",
+            "kana": {
+              "japanese": "あの かばんは だれ[の]ですか。 ― はやしさん[の]です。"
+            }
+          }
+        ],
+        "kana": {
+          "tip": "Pakai bentuk ini untuk benda. Untuk orang, tetap sebut kata seperti しゃいん (karyawan)."
+        }
+      },
+      {
+        "id": "2-7",
+        "pattern": "お～",
+        "meaning": "Memperhalus kata benda",
+        "formula": "お + kata benda tertentu",
+        "point": "Awalan お memberi kesan sopan pada beberapa kata benda.",
+        "tip": "Ingat per kata, misalnya おみやげ (oleh-oleh) dan お酒 (minuman beralkohol).",
+        "examples": [
+          {
+            "japanese": "これは [お]みやげです。",
+            "romaji": "Kore wa omiyage desu.",
+            "translation": "Ini oleh-oleh."
+          },
+          {
+            "japanese": "それは 日本の [お]酒ですか。",
+            "romaji": "Sore wa Nihon no osake desu ka.",
+            "translation": "Apakah itu minuman beralkohol dari Jepang?",
+            "kana": {
+              "japanese": "それは にほんの [お]さけですか。"
+            }
+          }
+        ],
+        "kana": {
+          "tip": "Ingat per kata, misalnya おみやげ (oleh-oleh) dan おさけ (minuman beralkohol)."
+        }
+      },
+      {
+        "id": "2-8",
+        "pattern": "そうですか",
+        "meaning": "Menanggapi “oh, begitu”",
+        "formula": "Informasi baru → そうですか",
+        "point": "Ucapkan そうですか untuk menunjukkan kamu baru tahu atau sudah paham.",
+        "tip": "Turunkan intonasi saat mengucapkannya sebagai tanggapan.",
+        "examples": [
+          {
+            "japanese": "これは フランスの ワインです。 ― [そうですか]。",
+            "romaji": "Kore wa Furansu no wain desu. — Sou desu ka.",
+            "translation": "Ini anggur dari Prancis. — Oh, begitu."
+          },
+          {
+            "japanese": "その ノートは 林さんのです。 ― [そうですか]。",
+            "romaji": "Sono nooto wa Hayashi-san no desu. — Sou desu ka.",
+            "translation": "Buku catatan itu milik Hayashi. — Oh, begitu.",
+            "kana": {
+              "japanese": "その ノートは はやしさんのです。 ― [そうですか]。"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 3,
+    "title": "Tempat & Harga",
+    "description": "Menunjuk tempat, menanyakan arah, dan mencari tahu asal barang.",
+    "patterns": [
+      {
+        "id": "3-1",
+        "pattern": "ここ／そこ／あそこ・こちら／そちら／あちら",
+        "meaning": "Menunjuk tempat atau arah",
+        "formula": "ここ／そこ／あそこ + です",
+        "point": "Pakai ここ untuk tempat dekat pembicara, そこ dekat lawan bicara, dan あそこ jauh dari keduanya.",
+        "tip": "こちら・そちら・あちら menunjuk arah atau menjadi cara yang lebih sopan untuk menunjuk tempat.",
+        "examples": [
+          {
+            "japanese": "[ここ]は 食堂です。",
+            "romaji": "Koko wa shokudou desu.",
+            "translation": "Di sini kantin.",
+            "kana": {
+              "japanese": "[ここ]は しょくどうです。"
+            }
+          },
+          {
+            "japanese": "受付は [あちら]です。",
+            "romaji": "Uketsuke wa achira desu.",
+            "translation": "Resepsionis ada di sebelah sana.",
+            "kana": {
+              "japanese": "うけつけは [あちら]です。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "3-2",
+        "pattern": "N は 場所 です",
+        "meaning": "Memberi tahu lokasi",
+        "formula": "Benda／orang／tempat + は + lokasi + です",
+        "point": "Pakai pola ini untuk memberi tahu di mana sesuatu atau seseorang berada.",
+        "tip": "Setelah は, sebut lokasinya, misalnya ２階 (lantai dua).",
+        "examples": [
+          {
+            "japanese": "売り場[は] ２階[です]。",
+            "romaji": "Uriba wa nikai desu.",
+            "translation": "Bagian penjualan ada di lantai dua.",
+            "kana": {
+              "japanese": "うりば[は] にかい[です]。"
+            }
+          },
+          {
+            "japanese": "林さん[は] 会議室[です]。",
+            "romaji": "Hayashi-san wa kaigishitsu desu.",
+            "translation": "Hayashi ada di ruang rapat.",
+            "kana": {
+              "japanese": "はやしさん[は] かいぎしつ[です]。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "N は ばしょ です",
+          "tip": "Setelah は, sebut lokasinya, misalnya にかい (lantai dua)."
+        }
+      },
+      {
+        "id": "3-3",
+        "pattern": "どこ／どちら",
+        "meaning": "Menanyakan lokasi atau asal",
+        "formula": "N + は + どこ／どちら + ですか",
+        "point": "Keduanya bisa berarti “di mana”. どちら terdengar lebih sopan.",
+        "tip": "どちら juga bisa menanyakan asal negara atau instansi.",
+        "examples": [
+          {
+            "japanese": "トイレは [どこ]ですか。",
+            "romaji": "Toire wa doko desu ka.",
+            "translation": "Toilet ada di mana?"
+          },
+          {
+            "japanese": "お国は [どちら]ですか。",
+            "romaji": "Okuni wa dochira desu ka.",
+            "translation": "Anda berasal dari negara mana?",
+            "kana": {
+              "japanese": "おくには [どちら]ですか。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "3-4",
+        "pattern": "N₁ の N₂",
+        "meaning": "Menyebut asal produk",
+        "formula": "Negara／produsen + の + produk",
+        "point": "Gunakan の untuk menyebut negara atau perusahaan yang membuat suatu produk.",
+        "tip": "Pakai どこ + の untuk bertanya asal produknya.",
+        "examples": [
+          {
+            "japanese": "これは イタリア[の] 靴です。",
+            "romaji": "Kore wa Itaria no kutsu desu.",
+            "translation": "Ini sepatu buatan Italia.",
+            "kana": {
+              "japanese": "これは イタリア[の] くつです。"
+            }
+          },
+          {
+            "japanese": "それは [どこ][の] カメラですか。",
+            "romaji": "Sore wa doko no kamera desu ka.",
+            "translation": "Kamera itu buatan mana?"
+          }
+        ]
+      },
+      {
+        "id": "3-5",
+        "pattern": "こ／そ／あ／ど",
+        "meaning": "Mengenali keluarga kata tunjuk",
+        "formula": "こ = dekat saya、そ = dekat kamu、あ = jauh、ど = tanya",
+        "point": "Awalan yang sama membawa makna jarak atau pertanyaan yang sama.",
+        "tip": "Akhirannya menentukan jenis kata: これ untuk benda, この＋N untuk menunjuk nama benda, ここ untuk lokasi, こちら untuk arah atau tempat.",
+        "examples": [
+          {
+            "japanese": "[そこ]は 事務所です。",
+            "romaji": "Soko wa jimusho desu.",
+            "translation": "Di situ kantor.",
+            "kana": {
+              "japanese": "[そこ]は じむしょです。"
+            }
+          },
+          {
+            "japanese": "[どの] 時計ですか。",
+            "romaji": "Dono tokei desu ka.",
+            "translation": "Jam yang mana?",
+            "kana": {
+              "japanese": "[どの] とけいですか。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "3-6",
+        "pattern": "お～",
+        "meaning": "Memperhalus sebutan terkait lawan bicara",
+        "formula": "お + kata benda tertentu",
+        "point": "Tambahkan お pada sebutan tertentu untuk menghormati lawan bicara, misalnya お国.",
+        "tip": "Untuk menyebut negara sendiri, biasanya cukup pakai 国.",
+        "examples": [
+          {
+            "japanese": "[お]国は どちらですか。",
+            "romaji": "Okuni wa dochira desu ka.",
+            "translation": "Anda berasal dari negara mana?",
+            "kana": {
+              "japanese": "[お]くには どちらですか。"
+            }
+          },
+          {
+            "japanese": "[お]名前は 何ですか。",
+            "romaji": "Onamae wa nan desu ka.",
+            "translation": "Siapa nama Anda?",
+            "kana": {
+              "japanese": "[お]なまえは なんですか。"
+            }
+          }
+        ],
+        "kana": {
+          "point": "Tambahkan お pada sebutan tertentu untuk menghormati lawan bicara, misalnya おくに.",
+          "tip": "Untuk menyebut negara sendiri, biasanya cukup pakai くに."
+        }
+      }
+    ]
+  },
+  {
+    "number": 4,
+    "title": "Waktu & Kegiatan",
+    "description": "Menyebut jam, membuat jadwal, dan menceritakan kegiatan yang sudah terjadi.",
+    "patterns": [
+      {
+        "id": "4-1",
+        "pattern": "今 ～時～分 です",
+        "meaning": "Menyebut dan menanyakan jam",
+        "formula": "今 + angka + 時 + angka + 分 + です",
+        "point": "Pakai 時 untuk jam dan 分 untuk menit.",
+        "tip": "Untuk bertanya jam saat ini, gunakan 今 何時ですか.",
+        "examples": [
+          {
+            "japanese": "今 ４[時] １０[分]です。",
+            "romaji": "Ima yoji juppun desu.",
+            "translation": "Sekarang pukul 4.10.",
+            "kana": {
+              "japanese": "いま よ[じ] じゅっ[ぷん]です。"
+            }
+          },
+          {
+            "japanese": "今 [何時]ですか。",
+            "romaji": "Ima nanji desu ka.",
+            "translation": "Sekarang pukul berapa?",
+            "kana": {
+              "japanese": "いま [なんじ]ですか。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "いま ～じ～ふん です",
+          "formula": "いま + angka + じ + angka + ふん + です",
+          "point": "Pakai じ untuk jam dan ふん untuk menit.",
+          "tip": "Untuk bertanya jam saat ini, gunakan いま なんじですか."
+        }
+      },
+      {
+        "id": "4-2",
+        "pattern": "～ます／ません／ました／ませんでした",
+        "meaning": "Membedakan waktu dan bentuk negatif",
+        "formula": "Pangkal kata kerja + ます／ません／ました／ませんでした",
+        "point": "Pakai ます dan ません untuk kebiasaan atau rencana. Pakai ました dan ませんでした untuk kejadian lampau.",
+        "tip": "Akhiran ません dan ませんでした memberi makna negatif.",
+        "examples": [
+          {
+            "japanese": "毎朝 勉強し[ます]。",
+            "romaji": "Maiasa benkyou shimasu.",
+            "translation": "Saya belajar setiap pagi.",
+            "kana": {
+              "japanese": "まいあさ べんきょうし[ます]。"
+            }
+          },
+          {
+            "japanese": "昨日 勉強し[ませんでした]。",
+            "romaji": "Kinou benkyou shimasen deshita.",
+            "translation": "Kemarin saya tidak belajar.",
+            "kana": {
+              "japanese": "きのう べんきょうし[ませんでした]。"
+            }
+          },
+          {
+            "japanese": "昨日 働き[ました]。",
+            "romaji": "Kinou hatarakimashita.",
+            "translation": "Kemarin saya bekerja.",
+            "kana": {
+              "japanese": "きのう はたらき[ました]。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "4-3",
+        "pattern": "時刻 に V",
+        "meaning": "Menyebut kapan kegiatan terjadi",
+        "formula": "Waktu tertentu + に + kata kerja",
+        "point": "Pakai に setelah jam atau waktu yang spesifik.",
+        "tip": "Untuk kata seperti 今日 dan 明日, biasanya cukup sebut waktunya tanpa に.",
+        "examples": [
+          {
+            "japanese": "６時[に] 起きます。",
+            "romaji": "Rokuji ni okimasu.",
+            "translation": "Saya bangun pukul enam.",
+            "kana": {
+              "japanese": "ろくじ[に] おきます。"
+            }
+          },
+          {
+            "japanese": "月曜日[に] 休みます。",
+            "romaji": "Getsuyoubi ni yasumimasu.",
+            "translation": "Saya libur hari Senin.",
+            "kana": {
+              "japanese": "げつようび[に] やすみます。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "じこく に V",
+          "tip": "Untuk kata seperti きょう dan あした, biasanya cukup sebut waktunya tanpa に."
+        }
+      },
+      {
+        "id": "4-4",
+        "pattern": "～から ～まで",
+        "meaning": "Menyebut awal dan akhir",
+        "formula": "Titik awal + から + titik akhir + まで",
+        "point": "から berarti “mulai dari”, dan まで berarti “sampai”. Keduanya bisa dipakai untuk waktu atau tempat.",
+        "tip": "Keduanya boleh dipakai sendiri jika hanya awal atau akhirnya yang penting.",
+        "examples": [
+          {
+            "japanese": "銀行は ９時[から] ３時[まで]です。",
+            "romaji": "Ginkou wa kuji kara sanji made desu.",
+            "translation": "Bank buka dari pukul sembilan sampai pukul tiga.",
+            "kana": {
+              "japanese": "ぎんこうは くじ[から] さんじ[まで]です。"
+            }
+          },
+          {
+            "japanese": "８時[まで] 勉強します。",
+            "romaji": "Hachiji made benkyou shimasu.",
+            "translation": "Saya belajar sampai pukul delapan.",
+            "kana": {
+              "japanese": "はちじ[まで] べんきょうします。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "4-5",
+        "pattern": "N₁ と N₂",
+        "meaning": "Menghubungkan dua kata benda",
+        "formula": "Kata benda + と + kata benda",
+        "point": "Pakai と untuk menyambungkan kata benda dengan arti “dan”.",
+        "tip": "Ucapkan と setelah benda pertama.",
+        "examples": [
+          {
+            "japanese": "休みは 土曜日[と] 日曜日です。",
+            "romaji": "Yasumi wa doyoubi to nichiyoubi desu.",
+            "translation": "Hari liburnya Sabtu dan Minggu.",
+            "kana": {
+              "japanese": "やすみは どようび[と] にちようびです。"
+            }
+          },
+          {
+            "japanese": "これは 鉛筆[と] ノートです。",
+            "romaji": "Kore wa enpitsu to nooto desu.",
+            "translation": "Ini pensil dan buku catatan.",
+            "kana": {
+              "japanese": "これは えんぴつ[と] ノートです。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "4-6",
+        "pattern": "～ね",
+        "meaning": "Mengajak lawan bicara sepakat",
+        "formula": "Kalimat + ね",
+        "point": "Tambahkan ね untuk mengajak orang lain setuju atau mengonfirmasi sesuatu.",
+        "tip": "Dalam bahasa Indonesia, nuansanya sering mirip “ya” atau “kan”.",
+        "examples": [
+          {
+            "japanese": "明日は 休みです[ね]。",
+            "romaji": "Ashita wa yasumi desu ne.",
+            "translation": "Besok libur, ya.",
+            "kana": {
+              "japanese": "あしたは やすみです[ね]。"
+            }
+          },
+          {
+            "japanese": "仕事は ５時までです[ね]。",
+            "romaji": "Shigoto wa goji made desu ne.",
+            "translation": "Kerjanya sampai pukul lima, ya.",
+            "kana": {
+              "japanese": "しごとは ごじまでです[ね]。"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 5,
+    "title": "Pergi & Datang",
+    "description": "Menceritakan tujuan, kendaraan, dan teman perjalanan.",
+    "patterns": [
+      {
+        "id": "5-1",
+        "pattern": "場所 へ 行きます／来ます／帰ります",
+        "meaning": "Menyebut arah tujuan",
+        "formula": "Tempat + へ + 行きます／来ます／帰ります",
+        "point": "Gunakan へ untuk menunjukkan arah tujuan saat pergi, datang, atau pulang.",
+        "tip": "Sebagai partikel arah, へ dibaca e.",
+        "examples": [
+          {
+            "japanese": "明日 京都[へ] 行きます。",
+            "romaji": "Ashita Kyouto e ikimasu.",
+            "translation": "Besok saya pergi ke Kyoto.",
+            "kana": {
+              "japanese": "あした きょうと[へ] いきます。"
+            }
+          },
+          {
+            "japanese": "毎晩 うち[へ] 帰ります。",
+            "romaji": "Maiban uchi e kaerimasu.",
+            "translation": "Saya pulang ke rumah setiap malam.",
+            "kana": {
+              "japanese": "まいばん うち[へ] かえります。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "ばしょ へ いきます／きます／かえります",
+          "formula": "Tempat + へ + いきます／きます／かえります"
+        }
+      },
+      {
+        "id": "5-2",
+        "pattern": "どこ（へ）も ＋ V negatif",
+        "meaning": "Menyatakan “ke mana pun tidak”",
+        "formula": "どこ +（へ）+ も + kata kerja negatif",
+        "point": "Pakai どこも atau どこへも dengan kata kerja negatif untuk bilang “tidak ke mana-mana”.",
+        "tip": "Untuk masa lampau, gunakan bentuk ～ませんでした.",
+        "examples": [
+          {
+            "japanese": "日曜日は [どこも] 行きません。",
+            "romaji": "Nichiyoubi wa doko mo ikimasen.",
+            "translation": "Hari Minggu saya tidak pergi ke mana-mana.",
+            "kana": {
+              "japanese": "にちようびは [どこも] いきません。"
+            }
+          },
+          {
+            "japanese": "昨日は [どこへも] 行きませんでした。",
+            "romaji": "Kinou wa doko e mo ikimasen deshita.",
+            "translation": "Kemarin saya tidak pergi ke mana-mana.",
+            "kana": {
+              "japanese": "きのうは [どこへも] いきませんでした。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "5-3",
+        "pattern": "乗り物 で 行きます／来ます／帰ります",
+        "meaning": "Menyebut kendaraan",
+        "formula": "Kendaraan + で + 行きます／来ます／帰ります",
+        "point": "Pakai で untuk menyebut kendaraan yang dipakai.",
+        "tip": "Kalau jalan kaki, pakai 歩いて tanpa で.",
+        "examples": [
+          {
+            "japanese": "地下鉄[で] 学校へ 行きます。",
+            "romaji": "Chikatetsu de gakkou e ikimasu.",
+            "translation": "Saya naik kereta bawah tanah ke sekolah.",
+            "kana": {
+              "japanese": "ちかてつ[で] がっこうへ いきます。"
+            }
+          },
+          {
+            "japanese": "タクシー[で] 帰ります。",
+            "romaji": "Takushii de kaerimasu.",
+            "translation": "Saya pulang naik taksi.",
+            "kana": {
+              "japanese": "タクシー[で] かえります。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "のりもの で いきます／きます／かえります",
+          "formula": "Kendaraan + で + いきます／きます／かえります",
+          "tip": "Kalau jalan kaki, pakai あるいて tanpa で."
+        }
+      },
+      {
+        "id": "5-4",
+        "pattern": "人／動物 と V",
+        "meaning": "Menyebut teman berkegiatan",
+        "formula": "Orang／hewan + と + kata kerja",
+        "point": "Pakai と untuk menyebut siapa yang menemanimu.",
+        "tip": "Kalau sendirian, gunakan 一人で tanpa と.",
+        "examples": [
+          {
+            "japanese": "妹[と] 大阪へ 行きます。",
+            "romaji": "Imouto to Oosaka e ikimasu.",
+            "translation": "Saya pergi ke Osaka bersama adik perempuan saya.",
+            "kana": {
+              "japanese": "いもうと[と] おおさかへ いきます。"
+            }
+          },
+          {
+            "japanese": "犬[と] 公園へ 行きます。",
+            "romaji": "Inu to kouen e ikimasu.",
+            "translation": "Saya pergi ke taman bersama anjing saya.",
+            "kana": {
+              "japanese": "いぬ[と] こうえんへ いきます。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "ひと／どうぶつ と V",
+          "tip": "Kalau sendirian, gunakan ひとりで tanpa と."
+        }
+      },
+      {
+        "id": "5-5",
+        "pattern": "いつ",
+        "meaning": "Menanyakan kapan",
+        "formula": "いつ + kata kerja + か",
+        "point": "Pakai いつ untuk bertanya kapan sesuatu terjadi.",
+        "tip": "Biasanya いつ langsung dipakai tanpa に.",
+        "examples": [
+          {
+            "japanese": "[いつ] 日本へ 来ましたか。",
+            "romaji": "Itsu Nihon e kimashita ka.",
+            "translation": "Kapan Anda datang ke Jepang?",
+            "kana": {
+              "japanese": "[いつ] にほんへ きましたか。"
+            }
+          },
+          {
+            "japanese": "[いつ] うちへ 帰りますか。",
+            "romaji": "Itsu uchi e kaerimasu ka.",
+            "translation": "Kapan Anda pulang?",
+            "kana": {
+              "japanese": "[いつ] うちへ かえりますか。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "5-6",
+        "pattern": "～よ",
+        "meaning": "Memberi tahu atau menegaskan",
+        "formula": "Kalimat + よ",
+        "point": "Tambahkan よ saat memberi tahu sesuatu yang mungkin belum diketahui lawan bicara atau ingin kamu tegaskan.",
+        "tip": "Pakai dengan nada wajar agar informasinya terdengar ramah.",
+        "examples": [
+          {
+            "japanese": "次の バスは 駅へ 行きます[よ]。",
+            "romaji": "Tsugi no basu wa eki e ikimasu yo.",
+            "translation": "Bus berikutnya menuju stasiun, lho.",
+            "kana": {
+              "japanese": "つぎの バスは えきへ いきます[よ]。"
+            }
+          },
+          {
+            "japanese": "今日は 休みです[よ]。",
+            "romaji": "Kyou wa yasumi desu yo.",
+            "translation": "Hari ini libur, lho.",
+            "kana": {
+              "japanese": "きょうは やすみです[よ]。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "5-7",
+        "pattern": "そうですね",
+        "meaning": "Menunjukkan persetujuan",
+        "formula": "Pendapat／informasi → そうですね",
+        "point": "Ucapkan そうですね untuk menanggapi sesuatu yang kamu setujui atau sudah kamu ketahui.",
+        "tip": "そうですね bisa berarti “iya, ya”. Pakai そうですか saat baru mendapat informasi.",
+        "examples": [
+          {
+            "japanese": "明日は 日曜日ですね。 ― [そうですね]。",
+            "romaji": "Ashita wa nichiyoubi desu ne. — Sou desu ne.",
+            "translation": "Besok hari Minggu, ya. — Iya, ya.",
+            "kana": {
+              "japanese": "あしたは にちようびですね。 ― [そうですね]。"
+            }
+          },
+          {
+            "japanese": "この 道は 便利ですね。 ― [そうですね]。",
+            "romaji": "Kono michi wa benri desu ne. — Sou desu ne.",
+            "translation": "Jalan ini praktis, ya. — Iya, betul.",
+            "kana": {
+              "japanese": "この みちは べんりですね。 ― [そうですね]。"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 6,
+    "title": "Objek & Ajakan",
+    "description": "Menyebut objek dan tempat kegiatan, lalu mengajak orang lain.",
+    "patterns": [
+      {
+        "id": "6-1",
+        "pattern": "N を V",
+        "meaning": "Menandai objek tindakan",
+        "formula": "Objek + を + kata kerja transitif",
+        "point": "Pakai を untuk menandai benda yang dikenai tindakan, misalnya makanan yang dimakan.",
+        "tip": "Partikel を dibaca o.",
+        "examples": [
+          {
+            "japanese": "朝ごはん[を] 食べます。",
+            "romaji": "Asagohan o tabemasu.",
+            "translation": "Saya sarapan.",
+            "kana": {
+              "japanese": "あさごはん[を] たべます。"
+            }
+          },
+          {
+            "japanese": "日本語の 本[を] 読みます。",
+            "romaji": "Nihongo no hon o yomimasu.",
+            "translation": "Saya membaca buku bahasa Jepang.",
+            "kana": {
+              "japanese": "にほんごの ほん[を] よみます。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "6-2",
+        "pattern": "N を します",
+        "meaning": "Menyebut aktivitas",
+        "formula": "Nama aktivitas + を + します",
+        "point": "Pakai します untuk bilang kamu melakukan aktivitas, sering dengan nama olahraga atau kegiatan.",
+        "tip": "Pola ini cocok untuk kata seperti サッカー dan 宿題.",
+        "examples": [
+          {
+            "japanese": "公園で サッカー[を します]。",
+            "romaji": "Kouen de sakkaa o shimasu.",
+            "translation": "Saya bermain sepak bola di taman.",
+            "kana": {
+              "japanese": "こうえんで サッカー[を します]。"
+            }
+          },
+          {
+            "japanese": "うちで 宿題[を します]。",
+            "romaji": "Uchi de shukudai o shimasu.",
+            "translation": "Saya mengerjakan PR di rumah.",
+            "kana": {
+              "japanese": "うちで しゅくだい[を します]。"
+            }
+          }
+        ],
+        "kana": {
+          "tip": "Pola ini cocok untuk kata seperti サッカー dan しゅくだい."
+        }
+      },
+      {
+        "id": "6-3",
+        "pattern": "何を しますか",
+        "meaning": "Menanyakan kegiatan",
+        "formula": "Waktu／topik + 何を しますか",
+        "point": "Pakai 何を しますか untuk bertanya “melakukan apa?”.",
+        "tip": "Untuk menanyakan kegiatan lampau, ganti しますか menjadi しましたか.",
+        "examples": [
+          {
+            "japanese": "明日 [何を しますか]。",
+            "romaji": "Ashita nani o shimasu ka.",
+            "translation": "Besok mau melakukan apa?",
+            "kana": {
+              "japanese": "あした [なにを しますか]。"
+            }
+          },
+          {
+            "japanese": "昨日は [何を しましたか]。",
+            "romaji": "Kinou wa nani o shimashita ka.",
+            "translation": "Kemarin Anda melakukan apa?",
+            "kana": {
+              "japanese": "きのうは [なにを しましたか]。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "なにを しますか",
+          "formula": "Waktu／topik + なにを しますか",
+          "point": "Pakai なにを しますか untuk bertanya “melakukan apa?”."
+        }
+      },
+      {
+        "id": "6-4",
+        "pattern": "なん／なに",
+        "meaning": "Memilih bacaan 何",
+        "formula": "何ですか (なん)／何を (なに)／何時 (なんじ)",
+        "point": "Baca 何 sebagai なん sebelum です, sebelum bunyi awal t/d/n, atau sebelum kata penghitung.",
+        "tip": "Di posisi lain sering dibaca なに, misalnya 何を (なにを).",
+        "examples": [
+          {
+            "japanese": "これは [何]ですか。",
+            "romaji": "Kore wa nan desu ka.",
+            "translation": "Ini apa?",
+            "kana": {
+              "japanese": "これは [なん]ですか。"
+            }
+          },
+          {
+            "japanese": "昼に [何]を 食べますか。",
+            "romaji": "Hiru ni nani o tabemasu ka.",
+            "translation": "Siang ini mau makan apa?",
+            "kana": {
+              "japanese": "ひるに [なに]を たべますか。"
+            }
+          },
+          {
+            "japanese": "[何]時に 起きますか。",
+            "romaji": "Nanji ni okimasu ka.",
+            "translation": "Bangun pukul berapa?",
+            "kana": {
+              "japanese": "[なん]じに おきますか。"
+            }
+          }
+        ],
+        "kana": {
+          "meaning": "Memilih bacaan untuk “apa”",
+          "formula": "なんですか／なにを／なんじ",
+          "point": "Kata tanya “apa” dibaca なん sebelum です, sebelum bunyi awal t/d/n, atau sebelum kata penghitung.",
+          "tip": "Di posisi lain sering dibaca なに, misalnya なにを."
+        }
+      },
+      {
+        "id": "6-5",
+        "pattern": "場所 で V",
+        "meaning": "Menyebut tempat kegiatan",
+        "formula": "Lokasi + で + kata kerja",
+        "point": "Gunakan で untuk menyebut tempat suatu kegiatan berlangsung.",
+        "tip": "Ingat で sebagai jawaban dari “melakukannya di mana?”.",
+        "examples": [
+          {
+            "japanese": "図書館[で] 勉強します。",
+            "romaji": "Toshokan de benkyou shimasu.",
+            "translation": "Saya belajar di perpustakaan.",
+            "kana": {
+              "japanese": "としょかん[で] べんきょうします。"
+            }
+          },
+          {
+            "japanese": "駅[で] 友達に 会います。",
+            "romaji": "Eki de tomodachi ni aimasu.",
+            "translation": "Saya bertemu teman di stasiun.",
+            "kana": {
+              "japanese": "えき[で] ともだちに あいます。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "ばしょ で V"
+        }
+      },
+      {
+        "id": "6-6",
+        "pattern": "V ませんか",
+        "meaning": "Mengajak dengan sopan",
+        "formula": "Pangkal kata kerja + ませんか",
+        "point": "Pakai ませんか untuk mengajak orang lain, misalnya “mau makan bareng?”.",
+        "tip": "一緒に (bersama-sama) bisa ditambahkan supaya maksud ajakannya jelas.",
+        "examples": [
+          {
+            "japanese": "一緒に 昼ごはんを 食べ[ませんか]。",
+            "romaji": "Issho ni hirugohan o tabemasen ka.",
+            "translation": "Mau makan siang bersama?",
+            "kana": {
+              "japanese": "いっしょに ひるごはんを たべ[ませんか]。"
+            }
+          },
+          {
+            "japanese": "土曜日に 映画を 見[ませんか]。",
+            "romaji": "Doyoubi ni eiga o mimasen ka.",
+            "translation": "Mau menonton film hari Sabtu?",
+            "kana": {
+              "japanese": "どようびに えいがを み[ませんか]。"
+            }
+          }
+        ],
+        "kana": {
+          "tip": "いっしょに (bersama-sama) bisa ditambahkan supaya maksud ajakannya jelas."
+        }
+      },
+      {
+        "id": "6-7",
+        "pattern": "V ましょう",
+        "meaning": "Mengusulkan “ayo”",
+        "formula": "Pangkal kata kerja + ましょう",
+        "point": "Pakai ましょう untuk menyampaikan usul atau menyetujui ajakan.",
+        "tip": "Setelah setuju, langsung sebut kegiatan dengan ましょう.",
+        "examples": [
+          {
+            "japanese": "ここで 少し 休み[ましょう]。",
+            "romaji": "Koko de sukoshi yasumimashou.",
+            "translation": "Ayo istirahat sebentar di sini.",
+            "kana": {
+              "japanese": "ここで すこし やすみ[ましょう]。"
+            }
+          },
+          {
+            "japanese": "じゃ、駅で 会い[ましょう]。",
+            "romaji": "Ja, eki de aimashou.",
+            "translation": "Kalau begitu, ayo bertemu di stasiun.",
+            "kana": {
+              "japanese": "じゃ、えきで あい[ましょう]。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "6-8",
+        "pattern": "～か",
+        "meaning": "Menunjukkan baru tahu saat menanggapi",
+        "formula": "Informasi baru → kalimat + か",
+        "point": "Di akhir tanggapan, か bisa menunjukkan kamu baru menerima informasi.",
+        "tip": "Dalam fungsi ini, intonasi turun seperti saat mengucapkan “oh, begitu”.",
+        "examples": [
+          {
+            "japanese": "今日は 休みです。 ― 休みです[か]。",
+            "romaji": "Kyou wa yasumi desu. — Yasumi desu ka.",
+            "translation": "Hari ini libur. — Oh, libur, ya.",
+            "kana": {
+              "japanese": "きょうは やすみです。 ― やすみです[か]。"
+            }
+          },
+          {
+            "japanese": "日曜日に 行きます。 ― 日曜日です[か]。",
+            "romaji": "Nichiyoubi ni ikimasu. — Nichiyoubi desu ka.",
+            "translation": "Saya pergi hari Minggu. — Oh, hari Minggu, ya.",
+            "kana": {
+              "japanese": "にちようびに いきます。 ― にちようびです[か]。"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 7,
+    "title": "Memberi & Menerima",
+    "description": "Menyebut alat atau bahasa yang dipakai, memberi dan menerima, lalu bertanya apakah sesuatu sudah dilakukan.",
+    "patterns": [
+      {
+        "id": "7-1",
+        "pattern": "道具／言語 で V",
+        "meaning": "Menyebut alat atau bahasa",
+        "formula": "Alat／sarana／bahasa + で + kata kerja",
+        "point": "Pakai で untuk menjelaskan dengan alat, cara, atau bahasa apa kamu melakukan kegiatan.",
+        "tip": "Setelah で, sebut tindakan yang dilakukan.",
+        "examples": [
+          {
+            "japanese": "はし[で] ごはんを 食べます。",
+            "romaji": "Hashi de gohan o tabemasu.",
+            "translation": "Saya makan nasi dengan sumpit.",
+            "kana": {
+              "japanese": "はし[で] ごはんを たべます。"
+            }
+          },
+          {
+            "japanese": "日本語[で] メールを 書きます。",
+            "romaji": "Nihongo de meeru o kakimasu.",
+            "translation": "Saya menulis surel dalam bahasa Jepang.",
+            "kana": {
+              "japanese": "にほんご[で] メールを かきます。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "どうぐ／げんご で V"
+        }
+      },
+      {
+        "id": "7-2",
+        "pattern": "「～」は ～語で 何ですか",
+        "meaning": "Menanyakan terjemahan",
+        "formula": "Kata／kalimat + は + nama bahasa + で + 何ですか",
+        "point": "Pakai pola ini untuk menanyakan padanan kata atau ungkapan dalam bahasa lain.",
+        "tip": "Baca 何ですか sebagai nan desu ka.",
+        "examples": [
+          {
+            "japanese": "「おはよう」は 英語[で 何ですか]。",
+            "romaji": "Ohayou wa eigo de nan desu ka.",
+            "translation": "Apa bahasa Inggrisnya “ohayou”?",
+            "kana": {
+              "japanese": "「おはよう」は えいご[で なんですか]。"
+            }
+          },
+          {
+            "japanese": "「Book」は 日本語[で 何ですか]。",
+            "romaji": "Bukku wa nihongo de nan desu ka.",
+            "translation": "Apa bahasa Jepangnya “book”?",
+            "kana": {
+              "japanese": "「Book」は にほんご[で なんですか]。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "「～」は ～ごで なんですか",
+          "formula": "Kata／kalimat + は + nama bahasa + で + なんですか",
+          "tip": "Baca なんですか sebagai nan desu ka."
+        }
+      },
+      {
+        "id": "7-3",
+        "pattern": "人 に N を あげます・貸します・教えます",
+        "meaning": "Menunjukkan penerima",
+        "formula": "Penerima + に + barang／informasi + を + kata kerja",
+        "point": "Dengan kata kerja seperti あげます (memberi), 貸します (meminjamkan), dan 教えます (mengajar), に menandai penerimanya.",
+        "tip": "Pikirkan “kepada siapa?”. Untuk memberi sesuatu kepada pembicara, pola biasanya memakai くれます, yang dipelajari belakangan.",
+        "examples": [
+          {
+            "japanese": "友達[に] おみやげ[を あげます]。",
+            "romaji": "Tomodachi ni omiyage o agemasu.",
+            "translation": "Saya memberi oleh-oleh kepada teman.",
+            "kana": {
+              "japanese": "ともだち[に] おみやげ[を あげます]。"
+            }
+          },
+          {
+            "japanese": "弟[に] 自転車[を 貸します]。",
+            "romaji": "Otouto ni jitensha o kashimasu.",
+            "translation": "Saya meminjamkan sepeda kepada adik laki-laki saya.",
+            "kana": {
+              "japanese": "おとうと[に] じてんしゃ[を かします]。"
+            }
+          },
+          {
+            "japanese": "田中さん[に] 英語[を 教えます]。",
+            "romaji": "Tanaka-san ni eigo o oshiemasu.",
+            "translation": "Saya mengajari Tanaka bahasa Inggris.",
+            "kana": {
+              "japanese": "たなかさん[に] えいご[を おしえます]。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "ひと に N を あげます・かします・おしえます",
+          "point": "Dengan kata kerja seperti あげます (memberi), かします (meminjamkan), dan おしえます (mengajar), に menandai penerimanya."
+        }
+      },
+      {
+        "id": "7-4",
+        "pattern": "人 に／から N を もらいます・借ります・習います",
+        "meaning": "Menunjukkan asal pemberian atau pelajaran",
+        "formula": "Sumber + に／から + barang／pelajaran + を + kata kerja",
+        "point": "Untuk menerima, meminjam, atau belajar, sebut siapa yang menjadi sumbernya dengan に atau から.",
+        "tip": "Gunakan から jika sumbernya lembaga, seperti bank atau sekolah.",
+        "examples": [
+          {
+            "japanese": "姉[に] 時計[を もらいました]。",
+            "romaji": "Ane ni tokei o moraimashita.",
+            "translation": "Saya mendapat jam dari kakak perempuan saya.",
+            "kana": {
+              "japanese": "あね[に] とけい[を もらいました]。"
+            }
+          },
+          {
+            "japanese": "銀行[から] お金[を 借りました]。",
+            "romaji": "Ginkou kara okane o karimashita.",
+            "translation": "Saya meminjam uang dari bank.",
+            "kana": {
+              "japanese": "ぎんこう[から] おかね[を かりました]。"
+            }
+          },
+          {
+            "japanese": "先生[に] 日本語[を 習います]。",
+            "romaji": "Sensei ni nihongo o naraimasu.",
+            "translation": "Saya belajar bahasa Jepang dari guru.",
+            "kana": {
+              "japanese": "せんせい[に] にほんご[を ならいます]。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "ひと に／から N を もらいます・かります・ならいます"
+        }
+      },
+      {
+        "id": "7-5",
+        "pattern": "もう V ました",
+        "meaning": "Menyebut “sudah”",
+        "formula": "もう + kata kerja bentuk lampau sopan",
+        "point": "Pakai もう dengan ～ました untuk tindakan yang sudah selesai pada saat ini.",
+        "tip": "Jika ditanya もう～ましたか dan jawabannya belum, cukup ucapkan いいえ、まだです.",
+        "examples": [
+          {
+            "japanese": "[もう] 宿題を し[ました]。",
+            "romaji": "Mou shukudai o shimashita.",
+            "translation": "Saya sudah mengerjakan PR.",
+            "kana": {
+              "japanese": "[もう] しゅくだいを し[ました]。"
+            }
+          },
+          {
+            "japanese": "[もう] 昼ごはんを 食べ[ました]か。 ― いいえ、[まだです]。",
+            "romaji": "Mou hirugohan o tabemashita ka. — Iie, mada desu.",
+            "translation": "Sudah makan siang? — Belum.",
+            "kana": {
+              "japanese": "[もう] ひるごはんを たべ[ました]か。 ― いいえ、[まだです]。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "7-6",
+        "pattern": "Partikel dalam percakapan",
+        "meaning": "Mengenali partikel yang dihilangkan",
+        "formula": "N（は／を）+ keterangan／kata kerja",
+        "point": "Dalam obrolan, は atau を kadang hilang karena maknanya sudah jelas.",
+        "tip": "Saat berlatih kalimat lengkap, tulis partikelnya agar peran setiap kata tetap mudah dibaca.",
+        "examples": [
+          {
+            "japanese": "[この ペン]、きれいですね。",
+            "romaji": "Kono pen, kirei desu ne.",
+            "translation": "Pulpen ini cantik, ya."
+          },
+          {
+            "japanese": "[コーヒー]、もう 一杯 いかがですか。",
+            "romaji": "Koohii, mou ippai ikaga desu ka.",
+            "translation": "Mau secangkir kopi lagi?",
+            "kana": {
+              "japanese": "[コーヒー]、もう いっぱい いかがですか。"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 8,
+    "title": "Kata Sifat i & na",
+    "description": "Menggambarkan orang dan benda, lalu menanyakan kesan.",
+    "patterns": [
+      {
+        "id": "8-1",
+        "pattern": "Kata sifat い／な",
+        "meaning": "Membedakan dua jenis kata sifat",
+        "formula": "Sifat い: おいしい／sifat な: 静か",
+        "point": "Bahasa Jepang punya dua jenis kata sifat yang berubah dengan aturan berbeda.",
+        "tip": "きれい dan 有名 termasuk jenis な, walau きれい terdengar berakhir i.",
+        "examples": [
+          {
+            "japanese": "この パンは [おいしい]です。",
+            "romaji": "Kono pan wa oishii desu.",
+            "translation": "Roti ini enak."
+          },
+          {
+            "japanese": "この 部屋は [きれい]です。",
+            "romaji": "Kono heya wa kirei desu.",
+            "translation": "Ruangan ini bersih.",
+            "kana": {
+              "japanese": "この へやは [きれい]です。"
+            }
+          }
+        ],
+        "kana": {
+          "formula": "Sifat い: おいしい／sifat な: しずか",
+          "tip": "きれい dan ゆうめい termasuk jenis な, walau きれい terdengar berakhir i."
+        }
+      },
+      {
+        "id": "8-2",
+        "pattern": "N は kata sifat です",
+        "meaning": "Mendeskripsikan topik",
+        "formula": "N + は + sifat い／sifat な tanpa な + です",
+        "point": "Sebelum です, pertahankan い pada jenis い dan gunakan bentuk tanpa な pada jenis な.",
+        "tip": "Negatif jenis い memakai ～くないです (いい → よくないです). Jenis な memakai ～じゃありません.",
+        "examples": [
+          {
+            "japanese": "この 部屋は [静かです]。",
+            "romaji": "Kono heya wa shizuka desu.",
+            "translation": "Ruangan ini tenang.",
+            "kana": {
+              "japanese": "この へやは [しずかです]。"
+            }
+          },
+          {
+            "japanese": "この 本は [おもしろくないです]。",
+            "romaji": "Kono hon wa omoshirokunai desu.",
+            "translation": "Buku ini tidak menarik.",
+            "kana": {
+              "japanese": "この ほんは [おもしろくないです]。"
+            }
+          },
+          {
+            "japanese": "あの 町は [静かじゃありません]。",
+            "romaji": "Ano machi wa shizuka ja arimasen.",
+            "translation": "Kota itu tidak tenang.",
+            "kana": {
+              "japanese": "あの まちは [しずかじゃありません]。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "8-3",
+        "pattern": "Kata sifat ＋ N",
+        "meaning": "Mendeskripsikan kata benda langsung",
+        "formula": "Sifat い + N／sifat な + な + N",
+        "point": "Letakkan kata sifat sebelum kata benda yang dijelaskan.",
+        "tip": "Pada jenis な, tambahkan な saat langsung diikuti kata benda, misalnya 静かな町.",
+        "examples": [
+          {
+            "japanese": "これは [新しい] 時計です。",
+            "romaji": "Kore wa atarashii tokei desu.",
+            "translation": "Ini jam baru.",
+            "kana": {
+              "japanese": "これは [あたらしい] とけいです。"
+            }
+          },
+          {
+            "japanese": "ここは [静かな] 町です。",
+            "romaji": "Koko wa shizuka na machi desu.",
+            "translation": "Ini kota yang tenang.",
+            "kana": {
+              "japanese": "ここは [しずかな] まちです。"
+            }
+          }
+        ],
+        "kana": {
+          "tip": "Pada jenis な, tambahkan な saat langsung diikuti kata benda, misalnya しずかなまち."
+        }
+      },
+      {
+        "id": "8-4",
+        "pattern": "～が、～",
+        "meaning": "Menghubungkan dua hal yang bertolak belakang",
+        "formula": "Kalimat pertama + が、+ kalimat kedua",
+        "point": "Pakai が untuk menyambungkan dua informasi yang kontras, seperti “enak, tapi mahal”.",
+        "tip": "Gunakan bentuk sopan sebelum が jika kalimatnya sopan.",
+        "examples": [
+          {
+            "japanese": "この ケーキは おいしいです[が]、高いです。",
+            "romaji": "Kono keeki wa oishii desu ga, takai desu.",
+            "translation": "Kue ini enak, tapi mahal.",
+            "kana": {
+              "japanese": "この ケーキは おいしいです[が]、たかいです。"
+            }
+          },
+          {
+            "japanese": "この 部屋は 小さいです[が]、きれいです。",
+            "romaji": "Kono heya wa chiisai desu ga, kirei desu.",
+            "translation": "Ruangan ini kecil, tapi bersih.",
+            "kana": {
+              "japanese": "この へやは ちいさいです[が]、きれいです。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "8-5",
+        "pattern": "とても／あまり",
+        "meaning": "Menyebut tingkat sifat",
+        "formula": "とても + sifat positif／あまり + sifat negatif",
+        "point": "とても berarti “sangat”, dan あまり dengan bentuk negatif berarti “tidak terlalu”.",
+        "tip": "Keduanya diletakkan sebelum kata sifat.",
+        "examples": [
+          {
+            "japanese": "この 本は [とても] おもしろいです。",
+            "romaji": "Kono hon wa totemo omoshiroi desu.",
+            "translation": "Buku ini sangat menarik.",
+            "kana": {
+              "japanese": "この ほんは [とても] おもしろいです。"
+            }
+          },
+          {
+            "japanese": "この 町は [あまり] にぎやかじゃありません。",
+            "romaji": "Kono machi wa amari nigiyaka ja arimasen.",
+            "translation": "Kota ini tidak terlalu ramai.",
+            "kana": {
+              "japanese": "この まちは [あまり] にぎやかじゃありません。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "8-6",
+        "pattern": "N は どうですか",
+        "meaning": "Menanyakan kesan",
+        "formula": "Topik + は + どうですか",
+        "point": "Pakai どうですか untuk menanyakan kesan atau pendapat tentang sesuatu yang dialami lawan bicara.",
+        "tip": "Jawab dengan deskripsi, misalnya 楽しいです.",
+        "examples": [
+          {
+            "japanese": "日本の 生活は [どうですか]。",
+            "romaji": "Nihon no seikatsu wa dou desu ka.",
+            "translation": "Bagaimana kehidupan di Jepang?",
+            "kana": {
+              "japanese": "にほんの せいかつは [どうですか]。"
+            }
+          },
+          {
+            "japanese": "新しい 仕事は [どうですか]。",
+            "romaji": "Atarashii shigoto wa dou desu ka.",
+            "translation": "Bagaimana pekerjaan barunya?",
+            "kana": {
+              "japanese": "あたらしい しごとは [どうですか]。"
+            }
+          }
+        ],
+        "kana": {
+          "tip": "Jawab dengan deskripsi, misalnya たのしいです."
+        }
+      },
+      {
+        "id": "8-7",
+        "pattern": "N₁ は どんな N₂ ですか",
+        "meaning": "Menanyakan seperti apa sesuatu",
+        "formula": "Topik + は + どんな + kata benda + ですか",
+        "point": "Pakai どんな untuk bertanya seperti apa orang, benda, atau tempat yang dimaksud.",
+        "tip": "Setelah どんな, langsung sebut jenis bendanya, misalnya どんな町.",
+        "examples": [
+          {
+            "japanese": "京都は [どんな] 町ですか。",
+            "romaji": "Kyouto wa donna machi desu ka.",
+            "translation": "Kyoto itu kota seperti apa?",
+            "kana": {
+              "japanese": "きょうとは [どんな] まちですか。"
+            }
+          },
+          {
+            "japanese": "田中さんは [どんな] 人ですか。",
+            "romaji": "Tanaka-san wa donna hito desu ka.",
+            "translation": "Tanaka itu orang seperti apa?",
+            "kana": {
+              "japanese": "たなかさんは [どんな] ひとですか。"
+            }
+          }
+        ],
+        "kana": {
+          "tip": "Setelah どんな, langsung sebut jenis bendanya, misalnya どんなまち."
+        }
+      },
+      {
+        "id": "8-8",
+        "pattern": "そうですね…",
+        "meaning": "Memberi waktu untuk berpikir",
+        "formula": "Pertanyaan → そうですね… + jawaban",
+        "point": "Pakai そうですね… sebagai pengisi jeda saat sedang memikirkan jawaban.",
+        "tip": "Dalam fungsi ini, biasanya ada jeda sebelum jawaban utama.",
+        "examples": [
+          {
+            "japanese": "仕事は どうですか。 ― [そうですね]…。楽しいです。",
+            "romaji": "Shigoto wa dou desu ka. — Sou desu ne… Tanoshii desu.",
+            "translation": "Bagaimana pekerjaannya? — Hmm… menyenangkan.",
+            "kana": {
+              "japanese": "しごとは どうですか。 ― [そうですね]…。たのしいです。"
+            }
+          },
+          {
+            "japanese": "その 町は どうですか。 ― [そうですね]…。便利です。",
+            "romaji": "Sono machi wa dou desu ka. — Sou desu ne… Benri desu.",
+            "translation": "Bagaimana kota itu? — Hmm… praktis untuk ditinggali.",
+            "kana": {
+              "japanese": "その まちは どうですか。 ― [そうですね]…。べんりです。"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 9,
+    "title": "Suka, Bisa & Alasan",
+    "description": "Bicara tentang kesukaan, pemahaman, keterampilan, dan alasan.",
+    "patterns": [
+      {
+        "id": "9-1",
+        "pattern": "N が あります／わかります・好き／嫌い／上手／下手",
+        "meaning": "Menyebut hal yang disukai, dipahami, dimiliki, atau dikuasai",
+        "formula": "Hal yang dibahas + が + kata kerja／kata sifat di daftar",
+        "point": "Gunakan が dengan あります, わかります, 好き, 嫌い, 上手, dan 下手 untuk menandai hal yang dibicarakan.",
+        "tip": "Kalau topiknya sudah disebut, bentuk lengkap bisa seperti わたしは 日本語が わかります.",
+        "examples": [
+          {
+            "japanese": "料理[が] 好きです。",
+            "romaji": "Ryouri ga suki desu.",
+            "translation": "Saya suka memasak.",
+            "kana": {
+              "japanese": "りょうり[が] すきです。"
+            }
+          },
+          {
+            "japanese": "山田さんは 絵[が] 上手です。",
+            "romaji": "Yamada-san wa e ga jouzu desu.",
+            "translation": "Yamada pandai menggambar.",
+            "kana": {
+              "japanese": "やまださんは え[が] じょうずです。"
+            }
+          },
+          {
+            "japanese": "少し 時間[が] あります。",
+            "romaji": "Sukoshi jikan ga arimasu.",
+            "translation": "Saya punya sedikit waktu.",
+            "kana": {
+              "japanese": "すこし じかん[が] あります。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "N が あります／わかります・すき／きらい／じょうず／へた",
+          "point": "Gunakan が dengan あります, わかります, すき, きらい, じょうず, dan へた untuk menandai hal yang dibicarakan.",
+          "tip": "Kalau topiknya sudah disebut, bentuk lengkap bisa seperti わたしは にほんごが わかります."
+        }
+      },
+      {
+        "id": "9-2",
+        "pattern": "どんな N",
+        "meaning": "Menanyakan jenis atau contoh favorit",
+        "formula": "どんな + kategori + が 好きですか",
+        "point": "どんな juga bisa menanyakan jenis atau pilihan dalam suatu kategori.",
+        "tip": "Kalau ditanya jenis olahraga yang disukai, kamu bisa langsung jawab dengan nama olahraganya.",
+        "examples": [
+          {
+            "japanese": "[どんな] スポーツが 好きですか。 ― テニスが 好きです。",
+            "romaji": "Donna supootsu ga suki desu ka. — Tenisu ga suki desu.",
+            "translation": "Suka olahraga apa? — Saya suka tenis.",
+            "kana": {
+              "japanese": "[どんな] スポーツが すきですか。 ― テニスが すきです。"
+            }
+          },
+          {
+            "japanese": "[どんな] 音楽が 好きですか。 ― ジャズが 好きです。",
+            "romaji": "Donna ongaku ga suki desu ka. — Jazu ga suki desu.",
+            "translation": "Suka musik apa? — Saya suka jaz.",
+            "kana": {
+              "japanese": "[どんな] おんがくが すきですか。 ― ジャズが すきです。"
+            }
+          }
+        ],
+        "kana": {
+          "formula": "どんな + kategori + が すきですか"
+        }
+      },
+      {
+        "id": "9-3",
+        "pattern": "よく／だいたい／たくさん／少し／あまり／全然",
+        "meaning": "Menyebut tingkat atau jumlah",
+        "formula": "Keterangan tingkat／jumlah + kata kerja",
+        "point": "よく artinya “dengan baik”, だいたい “secara umum”, たくさん “banyak”, dan 少し “sedikit”.",
+        "tip": "Pada pola bab ini, pakai あまり dan 全然 dengan bentuk negatif untuk arti “tidak begitu” dan “sama sekali tidak”.",
+        "examples": [
+          {
+            "japanese": "日本語が [だいたい] わかります。",
+            "romaji": "Nihongo ga daitai wakarimasu.",
+            "translation": "Saya cukup memahami bahasa Jepang secara umum.",
+            "kana": {
+              "japanese": "にほんごが [だいたい] わかります。"
+            }
+          },
+          {
+            "japanese": "この 町には 店が [たくさん] あります。",
+            "romaji": "Kono machi ni wa mise ga takusan arimasu.",
+            "translation": "Ada banyak toko di kota ini.",
+            "kana": {
+              "japanese": "この まちには みせが [たくさん] あります。"
+            }
+          },
+          {
+            "japanese": "時間が [全然] ありません。",
+            "romaji": "Jikan ga zenzen arimasen.",
+            "translation": "Saya sama sekali tidak punya waktu.",
+            "kana": {
+              "japanese": "じかんが [ぜんぜん] ありません。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "よく／だいたい／たくさん／すこし／あまり／ぜんぜん",
+          "point": "よく artinya “dengan baik”, だいたい “secara umum”, たくさん “banyak”, dan すこし “sedikit”.",
+          "tip": "Pada pola bab ini, pakai あまり dan ぜんぜん dengan bentuk negatif untuk arti “tidak begitu” dan “sama sekali tidak”."
+        }
+      },
+      {
+        "id": "9-4",
+        "pattern": "～から、～",
+        "meaning": "Menyampaikan alasan",
+        "formula": "Alasan + から、+ akibat",
+        "point": "Letakkan alasan sebelum から untuk menyatakan “karena”.",
+        "tip": "Kalau akibatnya sudah jelas, kamu bisa menyampaikan alasannya saja dengan ～から.",
+        "examples": [
+          {
+            "japanese": "時間が ありません[から]、行きません。",
+            "romaji": "Jikan ga arimasen kara, ikimasen.",
+            "translation": "Karena tidak punya waktu, saya tidak pergi.",
+            "kana": {
+              "japanese": "じかんが ありません[から]、いきません。"
+            }
+          },
+          {
+            "japanese": "明日は 休みです[から]、ゆっくり 寝ます。",
+            "romaji": "Ashita wa yasumi desu kara, yukkuri nemasu.",
+            "translation": "Karena besok libur, saya akan tidur lebih lama.",
+            "kana": {
+              "japanese": "あしたは やすみです[から]、ゆっくり ねます。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "9-5",
+        "pattern": "どうして",
+        "meaning": "Menanyakan alasan",
+        "formula": "どうして + pertanyaan／どうしてですか",
+        "point": "Pakai どうして untuk bertanya “kenapa?”.",
+        "tip": "Salah satu cara menjawabnya adalah menyebut alasan dan menutupnya dengan から.",
+        "examples": [
+          {
+            "japanese": "[どうして] 来ませんか。 ― 仕事が あります[から]。",
+            "romaji": "Doushite kimasen ka. — Shigoto ga arimasu kara.",
+            "translation": "Kenapa Anda tidak datang? — Karena ada pekerjaan.",
+            "kana": {
+              "japanese": "[どうして] きませんか。 ― しごとが あります[から]。"
+            }
+          },
+          {
+            "japanese": "今日、早く 帰ります。 ― [どうしてですか]。",
+            "romaji": "Kyou, hayaku kaerimasu. — Doushite desu ka.",
+            "translation": "Hari ini saya pulang lebih awal. — Kenapa?",
+            "kana": {
+              "japanese": "きょう、はやく かえります。 ― [どうしてですか]。"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 10,
+    "title": "Keberadaan",
+    "description": "Menyatakan siapa atau apa yang ada serta menunjukkan letaknya.",
+    "patterns": [
+      {
+        "id": "10-1",
+        "pattern": "N が あります／います",
+        "meaning": "Menyatakan keberadaan",
+        "formula": "Benda／makhluk + が + あります／います",
+        "point": "Gunakan あります untuk benda atau tumbuhan, dan います untuk orang atau hewan.",
+        "tip": "が menandai siapa atau apa yang ada.",
+        "examples": [
+          {
+            "japanese": "自転車[が あります]。",
+            "romaji": "Jitensha ga arimasu.",
+            "translation": "Ada sepeda.",
+            "kana": {
+              "japanese": "じてんしゃ[が あります]。"
+            }
+          },
+          {
+            "japanese": "猫[が います]。",
+            "romaji": "Neko ga imasu.",
+            "translation": "Ada kucing.",
+            "kana": {
+              "japanese": "ねこ[が います]。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "10-2",
+        "pattern": "場所 に N が あります／います",
+        "meaning": "Menyebut isi suatu tempat",
+        "formula": "Tempat + に + benda／makhluk + が + あります／います",
+        "point": "Pakai に untuk lokasi, lalu sebut apa atau siapa yang ada di sana dengan が.",
+        "tip": "Untuk bertanya, pakai 何がありますか untuk benda dan だれがいますか untuk orang.",
+        "examples": [
+          {
+            "japanese": "部屋[に] 机[が あります]。",
+            "romaji": "Heya ni tsukue ga arimasu.",
+            "translation": "Ada meja di kamar.",
+            "kana": {
+              "japanese": "へや[に] つくえ[が あります]。"
+            }
+          },
+          {
+            "japanese": "受付[に] だれ[が います]か。",
+            "romaji": "Uketsuke ni dare ga imasu ka.",
+            "translation": "Siapa yang ada di resepsionis?",
+            "kana": {
+              "japanese": "うけつけ[に] だれ[が います]か。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "ばしょ に N が あります／います",
+          "tip": "Untuk bertanya, pakai なにがありますか untuk benda dan だれがいますか untuk orang."
+        }
+      },
+      {
+        "id": "10-3",
+        "pattern": "N は 場所 に あります／います",
+        "meaning": "Menjelaskan letak topik",
+        "formula": "Topik + は + tempat + に + あります／います",
+        "point": "Mulai dengan は jika orang atau bendanya sudah sama-sama diketahui, lalu sebut letaknya.",
+        "tip": "Untuk bertanya letak, gunakan どこに ありますか／いますか.",
+        "examples": [
+          {
+            "japanese": "鍵[は] かばんの 中[に あります]。",
+            "romaji": "Kagi wa kaban no naka ni arimasu.",
+            "translation": "Kuncinya ada di dalam tas.",
+            "kana": {
+              "japanese": "かぎ[は] かばんの なか[に あります]。"
+            }
+          },
+          {
+            "japanese": "田中さん[は] どこ[に います]か。",
+            "romaji": "Tanaka-san wa doko ni imasu ka.",
+            "translation": "Tanaka ada di mana?",
+            "kana": {
+              "japanese": "たなかさん[は] どこ[に います]か。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "N は ばしょ に あります／います"
+        }
+      },
+      {
+        "id": "10-4",
+        "pattern": "N の 位置",
+        "meaning": "Menjelaskan posisi relatif",
+        "formula": "Patokan + の + posisi",
+        "point": "Pakai の untuk menghubungkan patokan dan posisi, seperti 机の上 (di atas meja) atau 駅の近く (dekat stasiun).",
+        "tip": "Sesudah posisi, gunakan に untuk keberadaan atau で untuk kegiatan.",
+        "examples": [
+          {
+            "japanese": "箱[の 中]に 手紙が あります。",
+            "romaji": "Hako no naka ni tegami ga arimasu.",
+            "translation": "Ada surat di dalam kotak.",
+            "kana": {
+              "japanese": "はこ[の なか]に てがみが あります。"
+            }
+          },
+          {
+            "japanese": "駅[の 近く]で 友達に 会います。",
+            "romaji": "Eki no chikaku de tomodachi ni aimasu.",
+            "translation": "Saya bertemu teman di dekat stasiun.",
+            "kana": {
+              "japanese": "えき[の ちかく]で ともだちに あいます。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "N の いち",
+          "point": "Pakai の untuk menghubungkan patokan dan posisi, seperti つくえのうえ (di atas meja) atau えきのちかく (dekat stasiun)."
+        }
+      },
+      {
+        "id": "10-5",
+        "pattern": "N₁ や N₂（など）",
+        "meaning": "Menyebut sebagian isi daftar",
+        "formula": "Contoh A + や + contoh B +（など）",
+        "point": "Pakai や untuk menyebut beberapa contoh dari daftar yang lebih panjang.",
+        "tip": "Tambahkan など jika ingin memperjelas arti “dan lain-lain”.",
+        "examples": [
+          {
+            "japanese": "机の 上に 本[や] ノートが あります。",
+            "romaji": "Tsukue no ue ni hon ya nooto ga arimasu.",
+            "translation": "Di atas meja ada buku, buku catatan, dan barang lain.",
+            "kana": {
+              "japanese": "つくえの うえに ほん[や] ノートが あります。"
+            }
+          },
+          {
+            "japanese": "箱の 中に 写真[や] 手紙[など]が あります。",
+            "romaji": "Hako no naka ni shashin ya tegami nado ga arimasu.",
+            "translation": "Di dalam kotak ada foto, surat, dan sebagainya.",
+            "kana": {
+              "japanese": "はこの なかに しゃしん[や] てがみ[など]が あります。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "10-6",
+        "pattern": "N ですか",
+        "meaning": "Memastikan inti pertanyaan",
+        "formula": "Pertanyaan → ulangi kata kunci + ですか",
+        "point": "Ulangi kata kunci pertanyaan untuk memastikan apa yang dimaksud sebelum menjawab.",
+        "tip": "Ungkapan ini sering terdengar saat orang menanyakan letak tempat.",
+        "examples": [
+          {
+            "japanese": "銀行は どこですか。 ― [銀行ですか]。あそこです。",
+            "romaji": "Ginkou wa doko desu ka. — Ginkou desu ka. Asoko desu.",
+            "translation": "Bank ada di mana? — Banknya? Ada di sana.",
+            "kana": {
+              "japanese": "ぎんこうは どこですか。 ― [ぎんこうですか]。あそこです。"
+            }
+          },
+          {
+            "japanese": "薬局は どこですか。 ― [薬局ですか]。駅の 隣です。",
+            "romaji": "Yakkyoku wa doko desu ka. — Yakkyoku desu ka. Eki no tonari desu.",
+            "translation": "Apotek ada di mana? — Apoteknya? Di sebelah stasiun.",
+            "kana": {
+              "japanese": "やっきょくは どこですか。 ― [やっきょくですか]。えきの となりです。"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 11,
+    "title": "Jumlah & Durasi",
+    "description": "Menghitung benda dan orang, menyebut durasi, dan mengatakan seberapa sering sesuatu dilakukan.",
+    "patterns": [
+      {
+        "id": "11-1",
+        "pattern": "～つ／～人／～枚／～台 など",
+        "meaning": "Memilih kata penghitung",
+        "formula": "Angka + penghitung yang sesuai",
+        "point": "Untuk benda umum, pakai deret ひとつ sampai とお. Gunakan ～人 untuk orang, ～枚 untuk benda tipis, dan ～台 untuk mesin atau kendaraan.",
+        "tip": "Tanya jumlah umum dengan いくつ. Untuk penghitung khusus, gunakan 何 + penghitung, misalnya 何人.",
+        "examples": [
+          {
+            "japanese": "りんごが [三つ] あります。",
+            "romaji": "Ringo ga mittsu arimasu.",
+            "translation": "Ada tiga apel.",
+            "kana": {
+              "japanese": "りんごが [みっつ] あります。"
+            }
+          },
+          {
+            "japanese": "写真を [二枚] 撮りました。",
+            "romaji": "Shashin o nimai torimashita.",
+            "translation": "Saya mengambil dua foto.",
+            "kana": {
+              "japanese": "しゃしんを [にまい] とりました。"
+            }
+          },
+          {
+            "japanese": "教室に 学生が [一人] います。",
+            "romaji": "Kyoushitsu ni gakusei ga hitori imasu.",
+            "translation": "Ada satu murid di kelas.",
+            "kana": {
+              "japanese": "きょうしつに がくせいが [ひとり] います。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "～つ／～にん／～まい／～だい など",
+          "point": "Untuk benda umum, pakai deret ひとつ sampai とお. Gunakan ～にん untuk orang, ～まい untuk benda tipis, dan ～だい untuk mesin atau kendaraan.",
+          "tip": "Tanya jumlah umum dengan いくつ. Untuk penghitung khusus, gunakan なん + penghitung, misalnya なんにん."
+        }
+      },
+      {
+        "id": "11-2",
+        "pattern": "数量／時間 ＋ V",
+        "meaning": "Menempatkan jumlah dan durasi",
+        "formula": "N + partikel + jumlah／durasi + kata kerja",
+        "point": "Taruh jumlah setelah kata benda dan partikelnya, biasanya sebelum kata kerja.",
+        "tip": "Pakai どのくらい untuk menanyakan durasi, dan ぐらい setelah jumlah untuk menyatakan perkiraan.",
+        "examples": [
+          {
+            "japanese": "ペンを [二本] 買いました。",
+            "romaji": "Pen o nihon kaimashita.",
+            "translation": "Saya membeli dua pulpen.",
+            "kana": {
+              "japanese": "ペンを [にほん] かいました。"
+            }
+          },
+          {
+            "japanese": "日本語を [どのくらい] 勉強しましたか。 ― [一年ぐらい] 勉強しました。",
+            "romaji": "Nihongo o dono kurai benkyou shimashita ka. — Ichinen gurai benkyou shimashita.",
+            "translation": "Berapa lama belajar bahasa Jepang? — Sekitar satu tahun.",
+            "kana": {
+              "japanese": "にほんごを [どのくらい] べんきょうしましたか。 ― [いちねんぐらい] べんきょうしました。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "すうりょう／じかん ＋ V"
+        }
+      },
+      {
+        "id": "11-3",
+        "pattern": "期間 に ～回 V",
+        "meaning": "Menyebut frekuensi",
+        "formula": "Jangka waktu + に + jumlah kali + kata kerja",
+        "point": "Gunakan に setelah periode untuk bilang berapa kali sesuatu dilakukan dalam periode itu.",
+        "tip": "回 (かい) berarti “kali”, misalnya 一週間に二回 berarti “dua kali seminggu”.",
+        "examples": [
+          {
+            "japanese": "一週間[に 二回] 泳ぎます。",
+            "romaji": "Isshuukan ni nikai oyogimasu.",
+            "translation": "Saya berenang dua kali seminggu.",
+            "kana": {
+              "japanese": "いっしゅうかん[に にかい] およぎます。"
+            }
+          },
+          {
+            "japanese": "一か月[に 一回] 友達に 会います。",
+            "romaji": "Ikkagetsu ni ikkai tomodachi ni aimasu.",
+            "translation": "Saya bertemu teman sekali sebulan.",
+            "kana": {
+              "japanese": "いっかげつ[に いっかい] ともだちに あいます。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "きかん に ～かい V",
+          "tip": "かい berarti “kali”. Misalnya, いっしゅうかんににかい berarti “dua kali seminggu”."
+        }
+      },
+      {
+        "id": "11-4",
+        "pattern": "数量／N ＋ だけ",
+        "meaning": "Menyatakan batas “hanya”",
+        "formula": "Jumlah／kata benda + だけ",
+        "point": "Tambahkan だけ setelah hal yang ingin dibatasi untuk mengatakan “hanya”.",
+        "tip": "Kalau mengikuti jumlah, だけ membatasi banyaknya. Kalau mengikuti kata benda, だけ membatasi pilihannya.",
+        "examples": [
+          {
+            "japanese": "切手を 一枚[だけ] 買いました。",
+            "romaji": "Kitte o ichimai dake kaimashita.",
+            "translation": "Saya hanya membeli satu prangko.",
+            "kana": {
+              "japanese": "きってを いちまい[だけ] かいました。"
+            }
+          },
+          {
+            "japanese": "水[だけ] 飲みました。",
+            "romaji": "Mizu dake nomimashita.",
+            "translation": "Saya hanya minum air.",
+            "kana": {
+              "japanese": "みず[だけ] のみました。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "すうりょう／N ＋ だけ"
+        }
+      }
+    ]
+  },
+  {
+    "number": 12,
+    "title": "Lampau & Perbandingan",
+    "description": "Menceritakan keadaan di masa lalu dan membandingkan orang, benda, atau tempat.",
+    "patterns": [
+      {
+        "id": "12-1",
+        "pattern": "N／な形容詞 ＋ でした／じゃありませんでした",
+        "meaning": "Bentuk lampau kata benda dan sifat な",
+        "formula": "N／sifat な tanpa な + でした／じゃありませんでした",
+        "point": "Pakai でした untuk menyatakan keadaan lampau secara positif, dan じゃありませんでした untuk bentuk negatif.",
+        "tip": "Untuk gaya resmi, gunakan ではありませんでした sebagai bentuk lampau negatif.",
+        "examples": [
+          {
+            "japanese": "昨日は 雨[でした]。",
+            "romaji": "Kinou wa ame deshita.",
+            "translation": "Kemarin hujan.",
+            "kana": {
+              "japanese": "きのうは あめ[でした]。"
+            }
+          },
+          {
+            "japanese": "先週は 暇[じゃありませんでした]。",
+            "romaji": "Senshuu wa hima ja arimasen deshita.",
+            "translation": "Minggu lalu saya tidak senggang.",
+            "kana": {
+              "japanese": "せんしゅうは ひま[じゃありませんでした]。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "N／なけいようし ＋ でした／じゃありませんでした"
+        }
+      },
+      {
+        "id": "12-2",
+        "pattern": "い形容詞 ＋ ～かったです／～くなかったです",
+        "meaning": "Bentuk lampau kata sifat い",
+        "formula": "Ganti い terakhir dengan かったです／くなかったです",
+        "point": "Akhiran ～かったです menyatakan sifat pada masa lalu, sedangkan ～くなかったです menyatakan bentuk negatifnya.",
+        "tip": "Bentuk lampau いい adalah よかったです. Bentuk negatif lampaunya よくなかったです.",
+        "examples": [
+          {
+            "japanese": "昨日は 寒[かったです]。",
+            "romaji": "Kinou wa samukatta desu.",
+            "translation": "Kemarin dingin.",
+            "kana": {
+              "japanese": "きのうは さむ[かったです]。"
+            }
+          },
+          {
+            "japanese": "その 映画は 長[くなかったです]。",
+            "romaji": "Sono eiga wa nagakunakatta desu.",
+            "translation": "Film itu tidak panjang.",
+            "kana": {
+              "japanese": "その えいがは なが[くなかったです]。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "いけいようし ＋ ～かったです／～くなかったです"
+        }
+      },
+      {
+        "id": "12-3",
+        "pattern": "N₁ は N₂ より ～です",
+        "meaning": "Membandingkan dua hal",
+        "formula": "N₁ + は + N₂ + より + sifat + です",
+        "point": "Pakai より untuk menunjukkan pembanding, sehingga N₁ “lebih … daripada” N₂.",
+        "tip": "Setelah より, sebut sifat yang dibandingkan, misalnya 大きい atau 安い.",
+        "examples": [
+          {
+            "japanese": "新幹線は バス[より] 速いです。",
+            "romaji": "Shinkansen wa basu yori hayai desu.",
+            "translation": "Shinkansen lebih cepat daripada bus.",
+            "kana": {
+              "japanese": "しんかんせんは バス[より] はやいです。"
+            }
+          },
+          {
+            "japanese": "この 店は あの 店[より] 安いです。",
+            "romaji": "Kono mise wa ano mise yori yasui desu.",
+            "translation": "Toko ini lebih murah daripada toko itu.",
+            "kana": {
+              "japanese": "この みせは あの みせ[より] やすいです。"
+            }
+          }
+        ],
+        "kana": {
+          "tip": "Setelah より, sebut sifat yang dibandingkan, misalnya おおきい atau やすい."
+        }
+      },
+      {
+        "id": "12-4",
+        "pattern": "N₁ と N₂ と どちらが ～ですか",
+        "meaning": "Menanyakan mana yang lebih",
+        "formula": "N₁ と N₂ と どちらが + sifat + ですか → N のほうが ～です",
+        "point": "Untuk memilih di antara dua hal, tanyakan dengan どちらが dan jawab dengan N のほうが.",
+        "tip": "Jika keduanya sama, jawab どちらも, misalnya どちらも好きです.",
+        "examples": [
+          {
+            "japanese": "犬と 猫と [どちらが] 好きですか。 ― 猫[のほうが] 好きです。",
+            "romaji": "Inu to neko to dochira ga suki desu ka. — Neko no hou ga suki desu.",
+            "translation": "Lebih suka anjing atau kucing? — Saya lebih suka kucing.",
+            "kana": {
+              "japanese": "いぬと ねこと [どちらが] すきですか。 ― ねこ[のほうが] すきです。"
+            }
+          },
+          {
+            "japanese": "春と 秋と [どちらが] 涼しいですか。 ― 秋[のほうが] 涼しいです。",
+            "romaji": "Haru to aki to dochira ga suzushii desu ka. — Aki no hou ga suzushii desu.",
+            "translation": "Musim semi atau gugur lebih sejuk? — Musim gugur lebih sejuk.",
+            "kana": {
+              "japanese": "はると あきと [どちらが] すずしいですか。 ― あき[のほうが] すずしいです。"
+            }
+          }
+        ],
+        "kana": {
+          "tip": "Jika keduanya sama, jawab どちらも, misalnya どちらもすきです."
+        }
+      },
+      {
+        "id": "12-5",
+        "pattern": "N（の中）で ～が 一番 ～です",
+        "meaning": "Mencari yang paling dalam kelompok",
+        "formula": "Kelompok +（の中）+ で + kata tanya + が + 一番 + sifat + ですか",
+        "point": "Gunakan 一番 untuk “paling” dalam kelompok atau lingkup yang disebut sebelum で.",
+        "tip": "Pilih kata tanya sesuai yang dicari, misalnya 何 untuk benda, どこ untuk tempat, atau いつ untuk waktu.",
+        "examples": [
+          {
+            "japanese": "果物の中[で] 何が [一番] 好きですか。",
+            "romaji": "Kudamono no naka de nani ga ichiban suki desu ka.",
+            "translation": "Di antara buah-buahan, apa yang paling Anda sukai?",
+            "kana": {
+              "japanese": "くだもののなか[で] なにが [いちばん] すきですか。"
+            }
+          },
+          {
+            "japanese": "一年[で] いつが [一番] 暑いですか。",
+            "romaji": "Ichinen de itsu ga ichiban atsui desu ka.",
+            "translation": "Dalam setahun, kapan waktu yang paling panas?",
+            "kana": {
+              "japanese": "いちねん[で] いつが [いちばん] あついですか。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "N（のなか）で ～が いちばん ～です",
+          "formula": "Kelompok +（のなか）+ で + kata tanya + が + いちばん + sifat + ですか",
+          "point": "Gunakan いちばん untuk “paling” dalam kelompok atau lingkup yang disebut sebelum で.",
+          "tip": "Pilih kata tanya sesuai yang dicari, misalnya なに untuk benda, どこ untuk tempat, atau いつ untuk waktu."
+        }
+      },
+      {
+        "id": "12-6",
+        "pattern": "形容詞 ＋ の",
+        "meaning": "Mengganti kata benda dengan の",
+        "formula": "Sifat い + の／sifat な + な + の",
+        "point": "Kalau bendanya sudah jelas, gunakan の sesudah kata sifat untuk mengatakan “yang …”.",
+        "tip": "Untuk sifat な, tetap sertakan な sebelum の, seperti 静かなの.",
+        "examples": [
+          {
+            "japanese": "どの かばんですか。 ― [小さいの]です。",
+            "romaji": "Dono kaban desu ka. — Chiisai no desu.",
+            "translation": "Tas yang mana? — Yang kecil.",
+            "kana": {
+              "japanese": "どの かばんですか。 ― [ちいさいの]です。"
+            }
+          },
+          {
+            "japanese": "どの 部屋が いいですか。 ― [静かなの]が いいです。",
+            "romaji": "Dono heya ga ii desu ka. — Shizuka na no ga ii desu.",
+            "translation": "Mau kamar yang mana? — Saya mau yang tenang.",
+            "kana": {
+              "japanese": "どの へやが いいですか。 ― [しずかなの]が いいです。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "けいようし ＋ の",
+          "tip": "Untuk sifat な, tetap sertakan な sebelum の, seperti しずかなの."
+        }
+      }
+    ]
+  },
+  {
+    "number": 13,
+    "title": "Keinginan",
+    "description": "Mengungkapkan keinginan dan menyebut tujuan saat pergi, datang, atau pulang.",
+    "patterns": [
+      {
+        "id": "13-1",
+        "pattern": "N が 欲しいです",
+        "meaning": "Menyatakan barang yang diinginkan",
+        "formula": "Benda + が + 欲しいです",
+        "point": "Pakai 欲しいです untuk menyebut barang yang kamu inginkan atau menanyakan keinginan lawan bicara.",
+        "tip": "欲しい mengikuti perubahan kata sifat い. Gunakan 欲しいです untuk keinginan sendiri atau saat bertanya kepada lawan bicara.",
+        "examples": [
+          {
+            "japanese": "新しい 靴[が 欲しいです]。",
+            "romaji": "Atarashii kutsu ga hoshii desu.",
+            "translation": "Saya ingin sepatu baru.",
+            "kana": {
+              "japanese": "あたらしい くつ[が ほしいです]。"
+            }
+          },
+          {
+            "japanese": "誕生日に 何[が 欲しいです]か。",
+            "romaji": "Tanjoubi ni nani ga hoshii desu ka.",
+            "translation": "Apa yang Anda inginkan untuk ulang tahun?",
+            "kana": {
+              "japanese": "たんじょうびに なに[が ほしいです]か。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "N が ほしいです",
+          "formula": "Benda + が + ほしいです",
+          "point": "Pakai ほしいです untuk menyebut barang yang kamu inginkan atau menanyakan keinginan lawan bicara.",
+          "tip": "ほしい mengikuti perubahan kata sifat い. Gunakan ほしいです untuk keinginan sendiri atau saat bertanya kepada lawan bicara."
+        }
+      },
+      {
+        "id": "13-2",
+        "pattern": "V ～たいです",
+        "meaning": "Menyatakan tindakan yang ingin dilakukan",
+        "formula": "Pangkal bentuk ます + たいです",
+        "point": "Lepas ます lalu tambahkan たいです untuk bilang kamu ingin melakukan sesuatu.",
+        "tip": "Objek langsung bisa memakai を atau が dalam pola ini. Bentuk negatifnya ～たくないです.",
+        "examples": [
+          {
+            "japanese": "海で 泳ぎ[たいです]。",
+            "romaji": "Umi de oyogitai desu.",
+            "translation": "Saya ingin berenang di laut.",
+            "kana": {
+              "japanese": "うみで およぎ[たいです]。"
+            }
+          },
+          {
+            "japanese": "温かい お茶[が] 飲み[たいです]。",
+            "romaji": "Atatakai ocha ga nomitai desu.",
+            "translation": "Saya ingin minum teh hangat.",
+            "kana": {
+              "japanese": "あたたかい おちゃ[が] のみ[たいです]。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "13-3",
+        "pattern": "～に 行きます／来ます／帰ります",
+        "meaning": "Menyebut tujuan saat berpindah tempat",
+        "formula": "Tempat + へ + pangkal kata kerja／nama kegiatan + に + kata kerja perpindahan",
+        "point": "Pakai に setelah kegiatan yang menjadi tujuan perjalanan, seperti makan siang atau berbelanja.",
+        "tip": "Untuk kata kerja, buang ます sebelum に. Nama kegiatan seperti 勉強 bisa langsung diikuti に.",
+        "examples": [
+          {
+            "japanese": "駅へ 友達を 迎え[に 行きます]。",
+            "romaji": "Eki e tomodachi o mukae ni ikimasu.",
+            "translation": "Saya pergi ke stasiun untuk menjemput teman.",
+            "kana": {
+              "japanese": "えきへ ともだちを むかえ[に いきます]。"
+            }
+          },
+          {
+            "japanese": "日本へ 勉強[に 来ました]。",
+            "romaji": "Nihon e benkyou ni kimashita.",
+            "translation": "Saya datang ke Jepang untuk belajar.",
+            "kana": {
+              "japanese": "にほんへ べんきょう[に きました]。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "～に いきます／きます／かえります",
+          "tip": "Untuk kata kerja, buang ます sebelum に. Nama kegiatan seperti べんきょう bisa langsung diikuti に."
+        }
+      },
+      {
+        "id": "13-4",
+        "pattern": "どこか／何か",
+        "meaning": "Menyatakan tempat atau hal yang belum ditentukan",
+        "formula": "どこ + か／何（なに）+ か",
+        "point": "Tambahkan か untuk menyatakan “suatu tempat” atau “sesuatu”.",
+        "tip": "Dalam percakapan, へ setelah どこか dan を setelah 何か sering dihilangkan.",
+        "examples": [
+          {
+            "japanese": "週末は [どこか]へ 行きたいです。",
+            "romaji": "Shuumatsu wa dokoka e ikitai desu.",
+            "translation": "Akhir pekan ini saya ingin pergi ke suatu tempat.",
+            "kana": {
+              "japanese": "しゅうまつは [どこか]へ いきたいです。"
+            }
+          },
+          {
+            "japanese": "[何か] 食べませんか。",
+            "romaji": "Nanika tabemasen ka.",
+            "translation": "Mau makan sesuatu?",
+            "kana": {
+              "japanese": "[なにか] たべませんか。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "どこか／なにか",
+          "formula": "どこ + か／なに + か",
+          "tip": "Dalam percakapan, へ setelah どこか dan を setelah なにか sering dihilangkan."
+        }
+      },
+      {
+        "id": "13-5",
+        "pattern": "ご～",
+        "meaning": "Memperhalus kata benda tertentu",
+        "formula": "ご + kata benda yang lazim menerima ご",
+        "point": "Awalan ご membuat kata seperti ご注文 terdengar lebih sopan.",
+        "tip": "Pelajari bentuknya per kata, misalnya ご注文 (pesanan) dan ご住所 (alamat).",
+        "examples": [
+          {
+            "japanese": "[ご]注文は 何ですか。",
+            "romaji": "Gochuumon wa nan desu ka.",
+            "translation": "Apa pesanan Anda?",
+            "kana": {
+              "japanese": "[ご]ちゅうもんは なんですか。"
+            }
+          },
+          {
+            "japanese": "[ご]住所を 教えてください。",
+            "romaji": "Gojuusho o oshiete kudasai.",
+            "translation": "Tolong beri tahu alamat Anda.",
+            "kana": {
+              "japanese": "[ご]じゅうしょを おしえてください。"
+            }
+          }
+        ],
+        "kana": {
+          "point": "Awalan ご membuat kata seperti ごちゅうもん terdengar lebih sopan.",
+          "tip": "Pelajari bentuknya per kata, misalnya ごちゅうもん (pesanan) dan ごじゅうしょ (alamat)."
+        }
+      }
+    ]
+  },
+  {
+    "number": 14,
+    "title": "Bentuk Te",
+    "description": "Membentuk kata kerja て, meminta bantuan, dan menawarkan bantuan.",
+    "patterns": [
+      {
+        "id": "14-1",
+        "pattern": "動詞のグループ I／II／III",
+        "meaning": "Mengenali kelompok kata kerja",
+        "formula": "I: 書きます／II: 食べます／III: します・来ます",
+        "point": "Kelompok I biasanya berbunyi i sebelum ます. Kelompok II biasanya berbunyi e, dengan beberapa pengecualian seperti 見ます dan 起きます.",
+        "tip": "Kelompok III memakai します, gabungan seperti 勉強します, dan 来ます.",
+        "examples": [
+          {
+            "japanese": "毎日 手紙を [書きます]。",
+            "romaji": "Mainichi tegami o kakimasu.",
+            "translation": "Saya menulis surat setiap hari.",
+            "kana": {
+              "japanese": "まいにち てがみを [かきます]。"
+            }
+          },
+          {
+            "japanese": "毎朝 パンを [食べます]。",
+            "romaji": "Maiasa pan o tabemasu.",
+            "translation": "Saya makan roti setiap pagi.",
+            "kana": {
+              "japanese": "まいあさ パンを [たべます]。"
+            }
+          },
+          {
+            "japanese": "毎晩 日本語を [勉強します]。",
+            "romaji": "Maiban nihongo o benkyou shimasu.",
+            "translation": "Saya belajar bahasa Jepang setiap malam.",
+            "kana": {
+              "japanese": "まいばん にほんごを [べんきょうします]。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "どうしのグループ I／II／III",
+          "formula": "I: かきます／II: たべます／III: します・きます",
+          "point": "Kelompok I biasanya berbunyi i sebelum ます. Kelompok II biasanya berbunyi e, dengan beberapa pengecualian seperti みます dan おきます.",
+          "tip": "Kelompok III memakai します, gabungan seperti べんきょうします, dan きます."
+        }
+      },
+      {
+        "id": "14-2",
+        "pattern": "動詞の て形",
+        "meaning": "Mengubah kata kerja ke bentuk て",
+        "formula": "I: い・ち・り→って / み・び・に→んで / き→いて / ぎ→いで / し→して",
+        "point": "Untuk kelompok II, ganti ます dengan て. Untuk kelompok III, ubah します menjadi して dan 来ます menjadi 来て（きて）.",
+        "tip": "Pengecualian kelompok I yang penting adalah 行きます → 行って.",
+        "examples": [
+          {
+            "japanese": "ここに 名前を [書いて] ください。",
+            "romaji": "Koko ni namae o kaite kudasai.",
+            "translation": "Tolong tulis nama Anda di sini.",
+            "kana": {
+              "japanese": "ここに なまえを [かいて] ください。"
+            }
+          },
+          {
+            "japanese": "この 本を [読んで] ください。",
+            "romaji": "Kono hon o yonde kudasai.",
+            "translation": "Tolong baca buku ini.",
+            "kana": {
+              "japanese": "この ほんを [よんで] ください。"
+            }
+          },
+          {
+            "japanese": "明日 また [来て] ください。",
+            "romaji": "Ashita mata kite kudasai.",
+            "translation": "Tolong datang lagi besok.",
+            "kana": {
+              "japanese": "あした また [きて] ください。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "どうしの てけい",
+          "point": "Untuk kelompok II, ganti ます dengan て. Untuk kelompok III, ubah します menjadi して dan きます menjadi きて.",
+          "tip": "Pengecualian kelompok I yang penting adalah いきます → いって."
+        }
+      },
+      {
+        "id": "14-3",
+        "pattern": "V てください",
+        "meaning": "Meminta seseorang melakukan sesuatu",
+        "formula": "Bentuk て + ください",
+        "point": "Pakai pola ini untuk menyampaikan permintaan, petunjuk, atau instruksi dengan sopan.",
+        "tip": "Awali dengan すみませんが jika ingin menarik perhatian dengan lebih lembut.",
+        "examples": [
+          {
+            "japanese": "窓を [開けてください]。",
+            "romaji": "Mado o akete kudasai.",
+            "translation": "Tolong buka jendelanya.",
+            "kana": {
+              "japanese": "まどを [あけてください]。"
+            }
+          },
+          {
+            "japanese": "もう 一度 [言ってください]。",
+            "romaji": "Mou ichido itte kudasai.",
+            "translation": "Tolong katakan sekali lagi.",
+            "kana": {
+              "japanese": "もう いちど [いってください]。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "14-4",
+        "pattern": "V ています",
+        "meaning": "Menceritakan kegiatan yang sedang berlangsung",
+        "formula": "Bentuk て + います",
+        "point": "Pakai bentuk ini untuk mengatakan apa yang sedang dilakukan saat ini.",
+        "tip": "Tambahkan 今 jika konteks waktunya perlu diperjelas.",
+        "examples": [
+          {
+            "japanese": "今、電話を [かけています]。",
+            "romaji": "Ima, denwa o kakete imasu.",
+            "translation": "Saya sedang menelepon.",
+            "kana": {
+              "japanese": "いま、でんわを [かけています]。"
+            }
+          },
+          {
+            "japanese": "妹は 本を [読んでいます]。",
+            "romaji": "Imouto wa hon o yonde imasu.",
+            "translation": "Adik perempuan saya sedang membaca buku.",
+            "kana": {
+              "japanese": "いもうとは ほんを [よんでいます]。"
+            }
+          }
+        ],
+        "kana": {
+          "tip": "Tambahkan いま jika konteks waktunya perlu diperjelas."
+        }
+      },
+      {
+        "id": "14-5",
+        "pattern": "V ましょうか",
+        "meaning": "Menawarkan bantuan",
+        "formula": "Pangkal bentuk ます + ましょうか",
+        "point": "Pakai ましょうか saat menawarkan diri untuk melakukan sesuatu bagi lawan bicara.",
+        "tip": "Terima tawaran dengan お願いします atau tolak secara halus dengan いいえ、結構です.",
+        "examples": [
+          {
+            "japanese": "荷物を 持ち[ましょうか]。",
+            "romaji": "Nimotsu o mochimashou ka.",
+            "translation": "Mau saya bawakan barangnya?",
+            "kana": {
+              "japanese": "にもつを もち[ましょうか]。"
+            }
+          },
+          {
+            "japanese": "窓を 閉め[ましょうか]。",
+            "romaji": "Mado o shimemashou ka.",
+            "translation": "Mau saya tutup jendelanya?",
+            "kana": {
+              "japanese": "まどを しめ[ましょうか]。"
+            }
+          }
+        ],
+        "kana": {
+          "tip": "Terima tawaran dengan おねがいします atau tolak secara halus dengan いいえ、けっこうです."
+        }
+      },
+      {
+        "id": "14-6",
+        "pattern": "N が V",
+        "meaning": "Menyoroti siapa atau apa yang melakukan sesuatu",
+        "formula": "Pelaku／hal yang muncul + が + kata kerja",
+        "point": "Gunakan が untuk menyampaikan kejadian atau memperkenalkan pelaku yang baru muncul.",
+        "tip": "Pola ini sering muncul saat kamu langsung melihat atau menyadari suatu kejadian.",
+        "examples": [
+          {
+            "japanese": "バス[が] 来ました。",
+            "romaji": "Basu ga kimashita.",
+            "translation": "Busnya datang.",
+            "kana": {
+              "japanese": "バス[が] きました。"
+            }
+          },
+          {
+            "japanese": "雨[が] 降っています。",
+            "romaji": "Ame ga futte imasu.",
+            "translation": "Hujan sedang turun.",
+            "kana": {
+              "japanese": "あめ[が] ふっています。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "14-7",
+        "pattern": "すみませんが、～",
+        "meaning": "Membuka permintaan dengan sopan",
+        "formula": "すみませんが、+ permintaan／pertanyaan",
+        "point": "Ucapkan すみませんが sebelum meminta bantuan atau bertanya.",
+        "tip": "Di sini が mengantar ke permintaan berikutnya dan memperhalus sapaan.",
+        "examples": [
+          {
+            "japanese": "[すみませんが]、道を 教えてください。",
+            "romaji": "Sumimasen ga, michi o oshiete kudasai.",
+            "translation": "Permisi, tolong tunjukkan jalannya.",
+            "kana": {
+              "japanese": "[すみませんが]、みちを おしえてください。"
+            }
+          },
+          {
+            "japanese": "[すみませんが]、ここに 名前を 書いてください。",
+            "romaji": "Sumimasen ga, koko ni namae o kaite kudasai.",
+            "translation": "Permisi, tolong tulis nama Anda di sini.",
+            "kana": {
+              "japanese": "[すみませんが]、ここに なまえを かいてください。"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 15,
+    "title": "Izin & Larangan",
+    "description": "Meminta izin, menyatakan larangan, dan membicarakan pekerjaan atau keadaan.",
+    "patterns": [
+      {
+        "id": "15-1",
+        "pattern": "V てもいいですか",
+        "meaning": "Meminta atau memberi izin",
+        "formula": "Bentuk て + もいいです（か）",
+        "point": "Ucapkan ～てもいいですか untuk meminta izin. Untuk memberi izin, gunakan ～てもいいです.",
+        "tip": "Jawaban singkat yang ramah adalah はい、どうぞ.",
+        "examples": [
+          {
+            "japanese": "ここに [座ってもいいですか]。",
+            "romaji": "Koko ni suwatte mo ii desu ka.",
+            "translation": "Bolehkah saya duduk di sini?",
+            "kana": {
+              "japanese": "ここに [すわってもいいですか]。"
+            }
+          },
+          {
+            "japanese": "ここで 写真を [撮ってもいいです]。",
+            "romaji": "Koko de shashin o totte mo ii desu.",
+            "translation": "Anda boleh mengambil foto di sini.",
+            "kana": {
+              "japanese": "ここで しゃしんを [とってもいいです]。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "15-2",
+        "pattern": "V てはいけません",
+        "meaning": "Menyatakan larangan",
+        "formula": "Bentuk て + はいけません",
+        "point": "Pakai pola ini untuk menjelaskan bahwa suatu tindakan dilarang.",
+        "tip": "Untuk aturan di tempat umum, sebut tempatnya sebelum larangan.",
+        "examples": [
+          {
+            "japanese": "ここで たばこを [吸ってはいけません]。",
+            "romaji": "Koko de tabako o sutte wa ikemasen.",
+            "translation": "Dilarang merokok di sini.",
+            "kana": {
+              "japanese": "ここで たばこを [すってはいけません]。"
+            }
+          },
+          {
+            "japanese": "この 部屋に [入ってはいけません]。",
+            "romaji": "Kono heya ni haitte wa ikemasen.",
+            "translation": "Dilarang masuk ke ruangan ini.",
+            "kana": {
+              "japanese": "この へやに [はいってはいけません]。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "15-3",
+        "pattern": "V ています",
+        "meaning": "Menyatakan keadaan atau pekerjaan sehari-hari",
+        "formula": "Bentuk て + います",
+        "point": "Pola ini juga menyatakan keadaan yang masih berlaku, pekerjaan, atau kegiatan yang berulang.",
+        "tip": "Untuk “tidak tahu”, bentuk yang lazim dipakai adalah 知りません.",
+        "examples": [
+          {
+            "japanese": "姉は 銀行で [働いています]。",
+            "romaji": "Ane wa ginkou de hataraite imasu.",
+            "translation": "Kakak perempuan saya bekerja di bank.",
+            "kana": {
+              "japanese": "あねは ぎんこうで [はたらいています]。"
+            }
+          },
+          {
+            "japanese": "大阪に [住んでいます]。",
+            "romaji": "Oosaka ni sunde imasu.",
+            "translation": "Saya tinggal di Osaka.",
+            "kana": {
+              "japanese": "おおさかに [すんでいます]。"
+            }
+          },
+          {
+            "japanese": "兄は [結婚しています]。",
+            "romaji": "Ani wa kekkon shite imasu.",
+            "translation": "Kakak laki-laki saya sudah menikah.",
+            "kana": {
+              "japanese": "あには [けっこんしています]。"
+            }
+          }
+        ],
+        "kana": {
+          "tip": "Untuk “tidak tahu”, bentuk yang lazim dipakai adalah しりません."
+        }
+      },
+      {
+        "id": "15-4",
+        "pattern": "N に V",
+        "meaning": "Menunjukkan tempat tujuan atau hasil tindakan",
+        "formula": "Tempat／tujuan + に + kata kerja",
+        "point": "Beberapa kata kerja memakai に untuk menandai tempat yang dicapai atau tempat hasil suatu tindakan, seperti 座ります atau 住みます.",
+        "tip": "Gunakan どこに untuk menanyakan tempatnya.",
+        "examples": [
+          {
+            "japanese": "椅子[に] 座ります。",
+            "romaji": "Isu ni suwarimasu.",
+            "translation": "Saya duduk di kursi.",
+            "kana": {
+              "japanese": "いす[に] すわります。"
+            }
+          },
+          {
+            "japanese": "京都[に] 住んでいます。",
+            "romaji": "Kyouto ni sunde imasu.",
+            "translation": "Saya tinggal di Kyoto.",
+            "kana": {
+              "japanese": "きょうと[に] すんでいます。"
+            }
+          }
+        ],
+        "kana": {
+          "point": "Beberapa kata kerja memakai に untuk menandai tempat yang dicapai atau tempat hasil suatu tindakan, seperti すわります atau すみます."
+        }
+      },
+      {
+        "id": "15-5",
+        "pattern": "N₁ に N₂ を V",
+        "meaning": "Menempatkan atau menempelkan sesuatu",
+        "formula": "Tempat／permukaan + に + benda + を + kata kerja",
+        "point": "Pakai に untuk lokasi tujuan dan を untuk benda yang ditaruh atau ditempel.",
+        "tip": "Pola ini cocok dengan kata kerja seperti 置きます, 入れます, dan 貼ります.",
+        "examples": [
+          {
+            "japanese": "机の 上[に] 本[を] 置きます。",
+            "romaji": "Tsukue no ue ni hon o okimasu.",
+            "translation": "Saya meletakkan buku di atas meja.",
+            "kana": {
+              "japanese": "つくえの うえ[に] ほん[を] おきます。"
+            }
+          },
+          {
+            "japanese": "壁[に] 写真[を] 貼ります。",
+            "romaji": "Kabe ni shashin o harimasu.",
+            "translation": "Saya menempelkan foto di dinding.",
+            "kana": {
+              "japanese": "かべ[に] しゃしん[を] はります。"
+            }
+          }
+        ],
+        "kana": {
+          "tip": "Pola ini cocok dengan kata kerja seperti おきます, いれます, dan はります."
+        }
+      }
+    ]
+  },
+  {
+    "number": 16,
+    "title": "Urutan Kegiatan",
+    "description": "Menyusun urutan kegiatan, menggabungkan sifat, dan menanyakan cara.",
+    "patterns": [
+      {
+        "id": "16-1",
+        "pattern": "～て／～くて／～で",
+        "meaning": "Menyambung tindakan dan deskripsi",
+        "formula": "V bentuk て／sifat い → くて／sifat な dan N → で + kelanjutan",
+        "point": "Rangkai kegiatan sesuai urutannya dengan bentuk て. Untuk menyambung deskripsi, pakai ～くて pada sifat い dan ～で pada sifat な atau kata benda.",
+        "tip": "Akhir kalimat menentukan waktunya. Kalau dua sifat dinilai berlawanan, pakai が untuk menyatakan kontras.",
+        "examples": [
+          {
+            "japanese": "朝 ごはんを [食べて]、学校へ 行きます。",
+            "romaji": "Asa gohan o tabete, gakkou e ikimasu.",
+            "translation": "Pagi hari saya makan, lalu pergi ke sekolah.",
+            "kana": {
+              "japanese": "あさ ごはんを [たべて]、がっこうへ いきます。"
+            }
+          },
+          {
+            "japanese": "この 店は 安[くて]、便利[で]、きれいです。",
+            "romaji": "Kono mise wa yasukute, benri de, kirei desu.",
+            "translation": "Toko ini murah, praktis, dan bersih.",
+            "kana": {
+              "japanese": "この みせは やす[くて]、べんり[で]、きれいです。"
+            }
+          },
+          {
+            "japanese": "田中さんは 学生[で]、妹さんは 会社員です。",
+            "romaji": "Tanaka-san wa gakusei de, imouto-san wa kaishain desu.",
+            "translation": "Tanaka mahasiswa, sedangkan adiknya karyawan.",
+            "kana": {
+              "japanese": "たなかさんは がくせい[で]、いもうとさんは かいしゃいんです。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "16-2",
+        "pattern": "V₁ てから、V₂",
+        "meaning": "Menekankan “setelah”",
+        "formula": "Tindakan pertama bentuk て + から、+ tindakan kedua",
+        "point": "Pakai てから untuk menekankan bahwa tindakan kedua dilakukan setelah tindakan pertama selesai.",
+        "tip": "Waktunya terlihat pada kata kerja terakhir. Subjek tindakan pertama, jika disebut, diikuti が.",
+        "examples": [
+          {
+            "japanese": "宿題を し[てから]、テレビを 見ます。",
+            "romaji": "Shukudai o shite kara, terebi o mimasu.",
+            "translation": "Setelah mengerjakan PR, saya menonton TV.",
+            "kana": {
+              "japanese": "しゅくだいを し[てから]、テレビを みます。"
+            }
+          },
+          {
+            "japanese": "雨が やん[でから]、出かけました。",
+            "romaji": "Ame ga yande kara, dekakemashita.",
+            "translation": "Saya keluar setelah hujan reda.",
+            "kana": {
+              "japanese": "あめが やん[でから]、でかけました。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "16-3",
+        "pattern": "N₁ は N₂ が ～です",
+        "meaning": "Menggambarkan ciri suatu topik",
+        "formula": "Topik + は + bagian／aspek + が + sifat + です",
+        "point": "Sebut topik dengan は, lalu tunjuk bagian atau aspek yang ingin dijelaskan dengan が.",
+        "tip": "Bayangkan “tentang X, bagian Y itu …”.",
+        "examples": [
+          {
+            "japanese": "姉[は] 髪[が] 長いです。",
+            "romaji": "Ane wa kami ga nagai desu.",
+            "translation": "Kakak perempuan saya berambut panjang.",
+            "kana": {
+              "japanese": "あね[は] かみ[が] ながいです。"
+            }
+          },
+          {
+            "japanese": "この 町[は] 道[が] 広いです。",
+            "romaji": "Kono machi wa michi ga hiroi desu.",
+            "translation": "Jalan-jalan di kota ini lebar.",
+            "kana": {
+              "japanese": "この まち[は] みち[が] ひろいです。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "16-4",
+        "pattern": "場所 を 出ます／降ります",
+        "meaning": "Menandai tempat yang ditinggalkan",
+        "formula": "Tempat／kendaraan yang ditinggalkan + を + kata kerja",
+        "point": "Dengan 出ます dan 降ります, を menandai tempat atau kendaraan yang kamu tinggalkan.",
+        "tip": "Pakai で untuk menandai tempat turun, misalnya 次の駅で降ります.",
+        "examples": [
+          {
+            "japanese": "７時に 家[を] 出ます。",
+            "romaji": "Shichiji ni ie o demasu.",
+            "translation": "Saya keluar dari rumah pukul tujuh.",
+            "kana": {
+              "japanese": "しちじに いえ[を] でます。"
+            }
+          },
+          {
+            "japanese": "次の 駅で 電車[を] 降ります。",
+            "romaji": "Tsugi no eki de densha o orimasu.",
+            "translation": "Saya turun dari kereta di stasiun berikutnya.",
+            "kana": {
+              "japanese": "つぎの えきで でんしゃ[を] おります。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "ばしょ を でます／おります",
+          "point": "Dengan でます dan おります, を menandai tempat atau kendaraan yang kamu tinggalkan.",
+          "tip": "Pakai で untuk menandai tempat turun, misalnya つぎのえきでおります."
+        }
+      },
+      {
+        "id": "16-5",
+        "pattern": "どうやって",
+        "meaning": "Menanyakan cara",
+        "formula": "どうやって + kata kerja + か",
+        "point": "Pakai どうやって untuk bertanya bagaimana cara melakukan sesuatu atau mencapai suatu tempat.",
+        "tip": "Jawab dengan menyebut sarana atau urutan langkahnya.",
+        "examples": [
+          {
+            "japanese": "駅まで [どうやって] 行きますか。",
+            "romaji": "Eki made dou yatte ikimasu ka.",
+            "translation": "Bagaimana cara pergi ke stasiun?",
+            "kana": {
+              "japanese": "えきまで [どうやって] いきますか。"
+            }
+          },
+          {
+            "japanese": "この 機械は [どうやって] 使いますか。",
+            "romaji": "Kono kikai wa dou yatte tsukaimasu ka.",
+            "translation": "Bagaimana cara menggunakan mesin ini?",
+            "kana": {
+              "japanese": "この きかいは [どうやって] つかいますか。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "16-6",
+        "pattern": "どれ／どの N",
+        "meaning": "Memilih satu dari beberapa pilihan",
+        "formula": "どれ + ですか／どの + N + ですか",
+        "point": "Pakai どれ saat bendanya sudah dipahami, dan どの jika langsung menyebut nama bendanya.",
+        "tip": "Untuk memilih di antara dua pilihan, gunakan どちら.",
+        "examples": [
+          {
+            "japanese": "田中さんの 傘は [どれ]ですか。",
+            "romaji": "Tanaka-san no kasa wa dore desu ka.",
+            "translation": "Yang mana payung Tanaka?",
+            "kana": {
+              "japanese": "たなかさんの かさは [どれ]ですか。"
+            }
+          },
+          {
+            "japanese": "[どの] バスに 乗りますか。",
+            "romaji": "Dono basu ni norimasu ka.",
+            "translation": "Naik bus yang mana?",
+            "kana": {
+              "japanese": "[どの] バスに のりますか。"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 17,
+    "title": "Bentuk Nai",
+    "description": "Mengubah kata kerja ke bentuk ない dan membicarakan aturan, kewajiban, atau tenggat.",
+    "patterns": [
+      {
+        "id": "17-1",
+        "pattern": "動詞の ない形",
+        "meaning": "Membuat bentuk negatif biasa",
+        "formula": "I: akhiran i → a + ない (い → わ)／II: ます → ない／III: しない・こない",
+        "point": "Kelompok I menggeser bunyi terakhir pangkal ます ke baris a. Kelompok II langsung mengganti ます dengan ない.",
+        "tip": "Hafalkan perubahan khusus します → しない, 来ます → 来ない（こない）, dan あります → ない.",
+        "examples": [
+          {
+            "japanese": "今日は 学校へ [行かない]。",
+            "romaji": "Kyou wa gakkou e ikanai.",
+            "translation": "Hari ini saya tidak pergi ke sekolah.",
+            "kana": {
+              "japanese": "きょうは がっこうへ [いかない]。"
+            }
+          },
+          {
+            "japanese": "朝は パンを [食べない]。",
+            "romaji": "Asa wa pan o tabenai.",
+            "translation": "Pagi hari saya tidak makan roti.",
+            "kana": {
+              "japanese": "あさは パンを [たべない]。"
+            }
+          },
+          {
+            "japanese": "今日は 勉強[しない]。",
+            "romaji": "Kyou wa benkyou shinai.",
+            "translation": "Hari ini saya tidak belajar.",
+            "kana": {
+              "japanese": "きょうは べんきょう[しない]。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "どうしの ないけい",
+          "tip": "Hafalkan perubahan khusus します → しない, きます → こない, dan あります → ない."
+        }
+      },
+      {
+        "id": "17-2",
+        "pattern": "V ないでください",
+        "meaning": "Meminta agar sesuatu tidak dilakukan",
+        "formula": "Bentuk ない + でください",
+        "point": "Pakai ～ないでください untuk meminta seseorang agar tidak melakukan suatu tindakan.",
+        "tip": "Bentuknya tetap memakai ない, seperti 入らないでください.",
+        "examples": [
+          {
+            "japanese": "ここに 車を [止めないでください]。",
+            "romaji": "Koko ni kuruma o tomenaide kudasai.",
+            "translation": "Tolong jangan parkir di sini.",
+            "kana": {
+              "japanese": "ここに くるまを [とめないでください]。"
+            }
+          },
+          {
+            "japanese": "その ボタンを [押さないでください]。",
+            "romaji": "Sono botan o osanaide kudasai.",
+            "translation": "Tolong jangan tekan tombol itu.",
+            "kana": {
+              "japanese": "その ボタンを [おさないでください]。"
+            }
+          }
+        ],
+        "kana": {
+          "tip": "Bentuknya tetap memakai ない, seperti はいらないでください."
+        }
+      },
+      {
+        "id": "17-3",
+        "pattern": "V なければなりません",
+        "meaning": "Menyatakan kewajiban",
+        "formula": "Bentuk ない → なければなりません",
+        "point": "Ganti ない dengan なければなりません untuk bilang “harus”.",
+        "tip": "Contohnya 行かない menjadi 行かなければなりません, artinya “harus pergi”.",
+        "examples": [
+          {
+            "japanese": "毎日 薬を 飲ま[なければなりません]。",
+            "romaji": "Mainichi kusuri o nomanakereba narimasen.",
+            "translation": "Saya harus minum obat setiap hari.",
+            "kana": {
+              "japanese": "まいにち くすりを のま[なければなりません]。"
+            }
+          },
+          {
+            "japanese": "明日 早く 起き[なければなりません]。",
+            "romaji": "Ashita hayaku okinakereba narimasen.",
+            "translation": "Besok saya harus bangun pagi.",
+            "kana": {
+              "japanese": "あした はやく おき[なければなりません]。"
+            }
+          }
+        ],
+        "kana": {
+          "tip": "Contohnya いかない menjadi いかなければなりません, artinya “harus pergi”."
+        }
+      },
+      {
+        "id": "17-4",
+        "pattern": "V なくてもいいです",
+        "meaning": "Menyatakan “tidak perlu”",
+        "formula": "Bentuk ない → なくてもいいです",
+        "point": "Ganti ない dengan なくてもいいです untuk bilang suatu tindakan boleh dilewati.",
+        "tip": "Pola ini berguna saat ingin meyakinkan orang bahwa sesuatu tidak wajib.",
+        "examples": [
+          {
+            "japanese": "明日は 来[なくてもいいです]。",
+            "romaji": "Ashita wa konakute mo ii desu.",
+            "translation": "Besok Anda tidak perlu datang.",
+            "kana": {
+              "japanese": "あしたは こ[なくてもいいです]。"
+            }
+          },
+          {
+            "japanese": "名前を 書か[なくてもいいです]。",
+            "romaji": "Namae o kakanakute mo ii desu.",
+            "translation": "Anda tidak perlu menulis nama.",
+            "kana": {
+              "japanese": "なまえを かか[なくてもいいです]。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "17-5",
+        "pattern": "目的語 ＋ は",
+        "meaning": "Menjadikan objek sebagai topik",
+        "formula": "Objek dipindah ke awal + は + kalimat",
+        "point": "Untuk menyoroti objek kalimat, letakkan objek di awal dan ganti を dengan は.",
+        "tip": "Partikel lain dalam kalimat tetap mengikuti fungsinya.",
+        "examples": [
+          {
+            "japanese": "荷物[は] ここに 置かないでください。",
+            "romaji": "Nimotsu wa koko ni okanaide kudasai.",
+            "translation": "Untuk barang bawaannya, tolong jangan taruh di sini.",
+            "kana": {
+              "japanese": "にもつ[は] ここに おかないでください。"
+            }
+          },
+          {
+            "japanese": "昼ごはん[は] 家で 食べます。",
+            "romaji": "Hirugohan wa ie de tabemasu.",
+            "translation": "Kalau makan siang, saya makan di rumah.",
+            "kana": {
+              "japanese": "ひるごはん[は] いえで たべます。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "もくてきご ＋ は"
+        }
+      },
+      {
+        "id": "17-6",
+        "pattern": "時刻／日付 までに",
+        "meaning": "Menyebut batas waktu",
+        "formula": "Batas waktu + までに + kata kerja",
+        "point": "Pakai までに untuk mengatakan bahwa tindakan harus terjadi paling lambat pada waktu tertentu.",
+        "tip": "まで saja menunjukkan kegiatan yang berlangsung sampai titik akhir.",
+        "examples": [
+          {
+            "japanese": "金曜日[までに] 本を 返します。",
+            "romaji": "Kinyoubi made ni hon o kaeshimasu.",
+            "translation": "Saya akan mengembalikan buku paling lambat hari Jumat.",
+            "kana": {
+              "japanese": "きんようび[までに] ほんを かえします。"
+            }
+          },
+          {
+            "japanese": "５時[までに] 来てください。",
+            "romaji": "Goji made ni kite kudasai.",
+            "translation": "Tolong datang paling lambat pukul lima.",
+            "kana": {
+              "japanese": "ごじ[までに] きてください。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "じこく／ひづけ までに"
+        }
+      }
+    ]
+  },
+  {
+    "number": 18,
+    "title": "Bentuk Kamus & Hobi",
+    "description": "Mengenali bentuk kamus, membicarakan kemampuan dan hobi, serta menyebut urutan waktu.",
+    "patterns": [
+      {
+        "id": "18-1",
+        "pattern": "動詞の辞書形",
+        "meaning": "Membuat bentuk kamus",
+        "formula": "I: akhiran i → u／II: ます → る／III: する・くる",
+        "point": "Bentuk kamus adalah bentuk dasar yang dipakai sebagai judul entri kata kerja di kamus.",
+        "tip": "Contoh perubahan: 書きます → 書く、食べます → 食べる、します → する、来ます → 来る（くる）.",
+        "examples": [
+          {
+            "japanese": "毎日、日記を [書く]。",
+            "romaji": "Mainichi, nikki o kaku.",
+            "translation": "Saya menulis buku harian setiap hari.",
+            "kana": {
+              "japanese": "まいにち、にっきを [かく]。"
+            }
+          },
+          {
+            "japanese": "うちで 朝ごはんを [食べる]。",
+            "romaji": "Uchi de asagohan o taberu.",
+            "translation": "Saya sarapan di rumah.",
+            "kana": {
+              "japanese": "うちで あさごはんを [たべる]。"
+            }
+          },
+          {
+            "japanese": "週末に 勉強[する]。",
+            "romaji": "Shuumatsu ni benkyou suru.",
+            "translation": "Saya belajar pada akhir pekan.",
+            "kana": {
+              "japanese": "しゅうまつに べんきょう[する]。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "どうしのじしょけい",
+          "tip": "Contoh perubahan: かきます → かく、たべます → たべる、します → する、きます → くる."
+        }
+      },
+      {
+        "id": "18-2",
+        "pattern": "N／V こと が できます",
+        "meaning": "Menyampaikan kemampuan atau kemungkinan",
+        "formula": "N kegiatan／(V bentuk kamus + こと) + ができます",
+        "point": "Pakai kata benda seperti スキー atau gabungkan kata kerja bentuk kamus dengan こと untuk menyebut kemampuan atau sesuatu yang bisa dilakukan.",
+        "tip": "Untuk tindakan, pertahankan こと, misalnya 泳ぐことができます.",
+        "examples": [
+          {
+            "japanese": "妹は スキー[が できます]。",
+            "romaji": "Imouto wa sukii ga dekimasu.",
+            "translation": "Adik perempuan saya bisa bermain ski.",
+            "kana": {
+              "japanese": "いもうとは スキー[が できます]。"
+            }
+          },
+          {
+            "japanese": "この 店で カードを 使う[ことが できます]。",
+            "romaji": "Kono mise de kaado o tsukau koto ga dekimasu.",
+            "translation": "Di toko ini kita bisa membayar dengan kartu.",
+            "kana": {
+              "japanese": "この みせで カードを つかう[ことが できます]。"
+            }
+          }
+        ],
+        "kana": {
+          "tip": "Untuk tindakan, pertahankan こと, misalnya およぐことができます."
+        }
+      },
+      {
+        "id": "18-3",
+        "pattern": "趣味は N／V ことです",
+        "meaning": "Menyebut hobi",
+        "formula": "趣味は + N／(V bentuk kamus + こと) + です",
+        "point": "Sebut hobi sebagai kata benda atau jelaskan kegiatannya dengan kata kerja bentuk kamus + こと.",
+        "tip": "Kalau sekadar menyebut nama hobi, kata bendanya langsung diikuti です.",
+        "examples": [
+          {
+            "japanese": "趣味は [写真です]。",
+            "romaji": "Shumi wa shashin desu.",
+            "translation": "Hobi saya fotografi.",
+            "kana": {
+              "japanese": "しゅみは [しゃしんです]。"
+            }
+          },
+          {
+            "japanese": "趣味は 歌を 歌う[ことです]。",
+            "romaji": "Shumi wa uta o utau koto desu.",
+            "translation": "Hobi saya menyanyi.",
+            "kana": {
+              "japanese": "しゅみは うたを うたう[ことです]。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "しゅみは N／V ことです",
+          "formula": "しゅみは + N／(V bentuk kamus + こと) + です"
+        }
+      },
+      {
+        "id": "18-4",
+        "pattern": "～まえに、V",
+        "meaning": "Menyebut “sebelum” atau “yang lalu”",
+        "formula": "V bentuk kamus + 前に／N + の前に／durasi + 前に",
+        "point": "Gunakan 前に untuk “sebelum” suatu kegiatan atau “yang lalu” setelah durasi.",
+        "tip": "Kata kerja sebelum 前に tetap bentuk kamus walaupun kejadian utamanya sudah berlalu.",
+        "examples": [
+          {
+            "japanese": "寝る[前に] 本を 読みます。",
+            "romaji": "Neru mae ni hon o yomimasu.",
+            "translation": "Saya membaca buku sebelum tidur.",
+            "kana": {
+              "japanese": "ねる[まえに] ほんを よみます。"
+            }
+          },
+          {
+            "japanese": "食事[の前に] 手を 洗いました。",
+            "romaji": "Shokuji no mae ni te o araimashita.",
+            "translation": "Saya mencuci tangan sebelum makan.",
+            "kana": {
+              "japanese": "しょくじ[のまえに] てを あらいました。"
+            }
+          },
+          {
+            "japanese": "二時間[前に] うちを 出ました。",
+            "romaji": "Nijikan mae ni uchi o demashita.",
+            "translation": "Saya keluar dari rumah dua jam yang lalu.",
+            "kana": {
+              "japanese": "にじかん[まえに] うちを でました。"
+            }
+          }
+        ],
+        "kana": {
+          "formula": "V bentuk kamus + まえに／N + のまえに／durasi + まえに",
+          "point": "Gunakan まえに untuk “sebelum” suatu kegiatan atau “yang lalu” setelah durasi.",
+          "tip": "Kata kerja sebelum まえに tetap bentuk kamus walaupun kejadian utamanya sudah berlalu."
+        }
+      },
+      {
+        "id": "18-5",
+        "pattern": "なかなか ～ない",
+        "meaning": "Menyatakan bahwa sesuatu sulit terjadi",
+        "formula": "なかなか + kata kerja negatif",
+        "point": "Pakai なかなか dengan bentuk negatif saat sesuatu belum terjadi sesuai harapan atau sulit dilakukan.",
+        "tip": "Nuansanya bisa “susah”, “tidak mudah”, atau “tak kunjung”, tergantung konteks.",
+        "examples": [
+          {
+            "japanese": "バスが [なかなか] 来ません。",
+            "romaji": "Basu ga nakanaka kimasen.",
+            "translation": "Busnya tak kunjung datang.",
+            "kana": {
+              "japanese": "バスが [なかなか] きません。"
+            }
+          },
+          {
+            "japanese": "この 町では [なかなか] タクシーを 見つけることが できません。",
+            "romaji": "Kono machi de wa nakanaka takushii o mitsukeru koto ga dekimasen.",
+            "translation": "Di kota ini sulit mencari taksi.",
+            "kana": {
+              "japanese": "この まちでは [なかなか] タクシーを みつけることが できません。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "18-6",
+        "pattern": "ぜひ",
+        "meaning": "Menekankan harapan atau ajakan",
+        "formula": "ぜひ + ungkapan keinginan／ajakan",
+        "point": "Tambahkan ぜひ untuk menekankan bahwa kamu sangat ingin sesuatu atau sungguh mengundang seseorang.",
+        "tip": "Ungkapan ini sering dipakai dengan ～たいです atau ～てください.",
+        "examples": [
+          {
+            "japanese": "[ぜひ] 京都へ 行きたいです。",
+            "romaji": "Zehi Kyouto e ikitai desu.",
+            "translation": "Saya ingin sekali pergi ke Kyoto.",
+            "kana": {
+              "japanese": "[ぜひ] きょうとへ いきたいです。"
+            }
+          },
+          {
+            "japanese": "[ぜひ] うちへ 来てください。",
+            "romaji": "Zehi uchi e kite kudasai.",
+            "translation": "Silakan mampir ke rumah saya, ya.",
+            "kana": {
+              "japanese": "[ぜひ] うちへ きてください。"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 19,
+    "title": "Bentuk Ta & Pengalaman",
+    "description": "Membicarakan pengalaman, menyebut contoh kegiatan, dan menjelaskan perubahan.",
+    "patterns": [
+      {
+        "id": "19-1",
+        "pattern": "動詞の た形",
+        "meaning": "Membuat bentuk lampau biasa",
+        "formula": "Bentuk て → た／bentuk で → だ",
+        "point": "Ikuti pola pembentukan bentuk て, lalu ubah akhirannya menjadi た atau だ.",
+        "tip": "Contoh: 書いて → 書いた、読んで → 読んだ、行って → 行った.",
+        "examples": [
+          {
+            "japanese": "昨日 手紙を [書いた]。",
+            "romaji": "Kinou tegami o kaita.",
+            "translation": "Kemarin saya menulis surat.",
+            "kana": {
+              "japanese": "きのう てがみを [かいた]。"
+            }
+          },
+          {
+            "japanese": "先週 この 本を [読んだ]。",
+            "romaji": "Senshuu kono hon o yonda.",
+            "translation": "Minggu lalu saya membaca buku ini.",
+            "kana": {
+              "japanese": "せんしゅう この ほんを [よんだ]。"
+            }
+          },
+          {
+            "japanese": "日曜日に 京都へ [行った]。",
+            "romaji": "Nichiyoubi ni Kyouto e itta.",
+            "translation": "Hari Minggu saya pergi ke Kyoto.",
+            "kana": {
+              "japanese": "にちようびに きょうとへ [いった]。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "どうしの たけい",
+          "tip": "Contoh: かいて → かいた、よんで → よんだ、いって → いった."
+        }
+      },
+      {
+        "id": "19-2",
+        "pattern": "V たことが あります",
+        "meaning": "Menyebut pengalaman “pernah”",
+        "formula": "Kata kerja bentuk た + ことが あります",
+        "point": "Gunakan pola ini untuk membicarakan pengalaman yang pernah terjadi.",
+        "tip": "Untuk “belum pernah”, gunakan ～たことがありません. Untuk satu kejadian dengan waktu tertentu, biasanya cukup gunakan bentuk lampau.",
+        "examples": [
+          {
+            "japanese": "馬に 乗っ[たことが あります]。",
+            "romaji": "Uma ni notta koto ga arimasu.",
+            "translation": "Saya pernah naik kuda.",
+            "kana": {
+              "japanese": "うまに のっ[たことが あります]。"
+            }
+          },
+          {
+            "japanese": "富士山に 登っ[たことが ありません]。",
+            "romaji": "Fujisan ni nobotta koto ga arimasen.",
+            "translation": "Saya belum pernah mendaki Gunung Fuji.",
+            "kana": {
+              "japanese": "ふじさんに のぼっ[たことが ありません]。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "19-3",
+        "pattern": "V₁ たり、V₂ たり します",
+        "meaning": "Memberi contoh beberapa kegiatan",
+        "formula": "Bentuk た／だ + り、+ bentuk た／だ + り + します",
+        "point": "Pakai ～たり untuk memberi beberapa contoh dari kegiatan yang kamu lakukan.",
+        "tip": "Urutannya bebas dan waktunya terlihat dari します atau しました di akhir.",
+        "examples": [
+          {
+            "japanese": "日曜日は 本を 読ん[だり]、音楽を 聞い[たりします]。",
+            "romaji": "Nichiyoubi wa hon o yondari, ongaku o kiitari shimasu.",
+            "translation": "Hari Minggu saya biasanya membaca buku, mendengarkan musik, dan sebagainya.",
+            "kana": {
+              "japanese": "にちようびは ほんを よん[だり]、おんがくを きい[たりします]。"
+            }
+          },
+          {
+            "japanese": "昨日は 買い物を し[たり]、映画を 見[たりしました]。",
+            "romaji": "Kinou wa kaimono o shitari, eiga o mitari shimashita.",
+            "translation": "Kemarin saya antara lain berbelanja dan menonton film.",
+            "kana": {
+              "japanese": "きのうは かいものを し[たり]、えいがを み[たりしました]。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "19-4",
+        "pattern": "～く／～に なります",
+        "meaning": "Menyatakan perubahan keadaan",
+        "formula": "Sifat い → く + なります／sifat な atau N + に + なります",
+        "point": "Pakai なります saat keadaan, sifat, atau status berubah.",
+        "tip": "Misalnya 寒い → 寒くなります, 元気 → 元気になります, dan 医者 → 医者になります.",
+        "examples": [
+          {
+            "japanese": "最近 寒[く なりました]。",
+            "romaji": "Saikin samuku narimashita.",
+            "translation": "Akhir-akhir ini cuaca menjadi dingin.",
+            "kana": {
+              "japanese": "さいきん さむ[く なりました]。"
+            }
+          },
+          {
+            "japanese": "薬を 飲んで 元気[に なりました]。",
+            "romaji": "Kusuri o nonde genki ni narimashita.",
+            "translation": "Saya pulih setelah minum obat.",
+            "kana": {
+              "japanese": "くすりを のんで げんき[に なりました]。"
+            }
+          },
+          {
+            "japanese": "来年 二十歳[に なります]。",
+            "romaji": "Rainen hatachi ni narimasu.",
+            "translation": "Tahun depan saya genap berusia dua puluh tahun.",
+            "kana": {
+              "japanese": "らいねん はたち[に なります]。"
+            }
+          }
+        ],
+        "kana": {
+          "tip": "Misalnya さむい → さむくなります, げんき → げんきになります, dan いしゃ → いしゃになります."
+        }
+      }
+    ]
+  },
+  {
+    "number": 20,
+    "title": "Bentuk Biasa",
+    "description": "Membedakan bentuk sopan dan bentuk biasa untuk percakapan maupun tulisan.",
+    "patterns": [
+      {
+        "id": "20-1",
+        "pattern": "丁寧形／普通形",
+        "meaning": "Mengubah bentuk sopan ke bentuk biasa",
+        "formula": "V: ます→kamus, ません→ない, ました→た, ませんでした→なかった",
+        "point": "Bentuk biasa untuk kata kerja memiliki empat bentuk utama: kamus, ない, た, dan なかった.",
+        "tip": "Untuk N dan sifat な, gunakan だ／じゃない／だった／じゃなかった. Untuk sifat い, buang です, misalnya 高くなかったです → 高くなかった.",
+        "examples": [
+          {
+            "japanese": "明日、図書館へ [行く]。",
+            "romaji": "Ashita, toshokan e iku.",
+            "translation": "Besok saya pergi ke perpustakaan.",
+            "kana": {
+              "japanese": "あした、としょかんへ [いく]。"
+            }
+          },
+          {
+            "japanese": "昨日は [休みだった]。",
+            "romaji": "Kinou wa yasumi datta.",
+            "translation": "Kemarin libur.",
+            "kana": {
+              "japanese": "きのうは [やすみだった]。"
+            }
+          },
+          {
+            "japanese": "その 本は [高くなかった]。",
+            "romaji": "Sono hon wa takakunakatta.",
+            "translation": "Buku itu tidak mahal.",
+            "kana": {
+              "japanese": "その ほんは [たかくなかった]。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "ていねいけい／ふつうけい",
+          "tip": "Untuk N dan sifat な, gunakan だ／じゃない／だった／じゃなかった. Untuk sifat い, buang です, misalnya たかくなかったです → たかくなかった."
+        }
+      },
+      {
+        "id": "20-2",
+        "pattern": "丁寧形と普通形の使い分け",
+        "meaning": "Memilih gaya sesuai situasi",
+        "formula": "Lawan bicara atau jenis tulisan → bentuk yang sesuai",
+        "point": "Gunakan bentuk sopan kepada orang baru atau atasan, dan bentuk biasa dengan keluarga atau teman dekat.",
+        "tip": "Dalam tulisan, surat umumnya memakai bentuk sopan, sedangkan laporan atau catatan harian bisa memakai bentuk biasa.",
+        "examples": [
+          {
+            "japanese": "すみません。明日は [休みます]。",
+            "romaji": "Sumimasen. Ashita wa yasumimasu.",
+            "translation": "Permisi. Besok saya akan libur. (Ke atasan)",
+            "kana": {
+              "japanese": "すみません。あしたは [やすみます]。"
+            }
+          },
+          {
+            "japanese": "明日は [休む]ね。",
+            "romaji": "Ashita wa yasumu ne.",
+            "translation": "Besok aku libur, ya. (Ke teman)",
+            "kana": {
+              "japanese": "あしたは [やすむ]ね。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "ていねいけいとふつうけいのつかいわけ"
+        }
+      },
+      {
+        "id": "20-3",
+        "pattern": "普通形の会話",
+        "meaning": "Mengenali ciri percakapan santai",
+        "formula": "Pertanyaan biasa: intonasi naik／V ている → V てる／が → けど",
+        "point": "Pertanyaan santai biasanya memakai intonasi naik, dengan か dan だ di akhir pertanyaan sering dihilangkan.",
+        "tip": "Partikel seperti は atau を kadang hilang jika jelas dari konteks. Kamu juga akan mendengar ～てる dan けど.",
+        "examples": [
+          {
+            "japanese": "今日、[暇]？ ― うん、暇。",
+            "romaji": "Kyou, hima? — Un, hima.",
+            "translation": "Hari ini senggang? — Iya, senggang.",
+            "kana": {
+              "japanese": "きょう、[ひま]？ ― うん、ひま。"
+            }
+          },
+          {
+            "japanese": "今、テレビ [見てる]？ ― ううん、見てない。",
+            "romaji": "Ima, terebi miteru? — Uun, mitenai.",
+            "translation": "Lagi nonton TV? — Enggak.",
+            "kana": {
+              "japanese": "いま、テレビ [みてる]？ ― ううん、みてない。"
+            }
+          },
+          {
+            "japanese": "この 部屋、狭い[けど]、きれいだね。",
+            "romaji": "Kono heya, semai kedo, kirei da ne.",
+            "translation": "Ruangan ini sempit, tapi bersih, ya.",
+            "kana": {
+              "japanese": "この へや、せまい[けど]、きれいだね。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "ふつうけいのかいわ"
+        }
+      }
+    ]
+  },
+  {
+    "number": 21,
+    "title": "Pendapat",
+    "description": "Menyampaikan pendapat, mengutip ucapan, dan meminta konfirmasi.",
+    "patterns": [
+      {
+        "id": "21-1",
+        "pattern": "普通形 ＋ と 思います",
+        "meaning": "Menyampaikan pendapat atau dugaan",
+        "formula": "Bentuk biasa + と + 思います",
+        "point": "Gunakan と 思います untuk bilang “menurut saya” atau “saya kira”.",
+        "tip": "Untuk kata benda dan sifat な dalam bentuk positif kini, sertakan だ sebelum と.",
+        "examples": [
+          {
+            "japanese": "明日は 雨が 降る[と 思います]。",
+            "romaji": "Ashita wa ame ga furu to omoimasu.",
+            "translation": "Saya kira besok akan hujan.",
+            "kana": {
+              "japanese": "あしたは あめが ふる[と おもいます]。"
+            }
+          },
+          {
+            "japanese": "この 辺は 静か[だと 思います]。",
+            "romaji": "Kono hen wa shizuka da to omoimasu.",
+            "translation": "Menurut saya, daerah ini tenang.",
+            "kana": {
+              "japanese": "この へんは しずか[だと おもいます]。"
+            }
+          },
+          {
+            "japanese": "この 店について [どう 思いますか]。 ― 高くない[と 思います]。",
+            "romaji": "Kono mise ni tsuite dou omoimasu ka. — Takakunai to omoimasu.",
+            "translation": "Apa pendapat Anda tentang toko ini? — Saya rasa toko ini tidak mahal.",
+            "kana": {
+              "japanese": "この みせについて [どう おもいますか]。 ― たかくない[と おもいます]。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "ふつうけい ＋ と おもいます",
+          "formula": "Bentuk biasa + と + おもいます",
+          "point": "Gunakan と おもいます untuk bilang “menurut saya” atau “saya kira”."
+        }
+      },
+      {
+        "id": "21-2",
+        "pattern": "～と 言います",
+        "meaning": "Mengutip ucapan orang",
+        "formula": "「Ucapan langsung」／isi dalam bentuk biasa + と + 言います",
+        "point": "Pakai と 言います atau と 言いました untuk melaporkan ucapan seseorang.",
+        "tip": "Untuk kutipan langsung, pertahankan ucapan aslinya. Untuk kutipan tidak langsung, pakai bentuk biasa.",
+        "examples": [
+          {
+            "japanese": "妹は 「明日 行きます」[と 言いました]。",
+            "romaji": "Imouto wa “Ashita ikimasu” to iimashita.",
+            "translation": "Adik perempuan saya berkata, “Besok saya pergi.”",
+            "kana": {
+              "japanese": "いもうとは 「あした いきます」[と いいました]。"
+            }
+          },
+          {
+            "japanese": "先生は 明日は 休みだ[と 言いました]。",
+            "romaji": "Sensei wa ashita wa yasumi da to iimashita.",
+            "translation": "Guru bilang bahwa besok libur.",
+            "kana": {
+              "japanese": "せんせいは あしたは やすみだ[と いいました]。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "～と いいます",
+          "formula": "「Ucapan langsung」／isi dalam bentuk biasa + と + いいます",
+          "point": "Pakai と いいます atau と いいました untuk melaporkan ucapan seseorang."
+        }
+      },
+      {
+        "id": "21-3",
+        "pattern": "～でしょう？",
+        "meaning": "Meminta persetujuan atau konfirmasi",
+        "formula": "Bentuk biasa + でしょう？ (buang だ dari N dan sifat な positif kini)",
+        "point": "Dengan intonasi naik, でしょう？ meminta konfirmasi atau persetujuan, seperti “kan?”.",
+        "tip": "Untuk kata benda dan sifat な positif kini, langsung tambahkan でしょう tanpa だ.",
+        "examples": [
+          {
+            "japanese": "明日 来る[でしょう]？",
+            "romaji": "Ashita kuru deshou?",
+            "translation": "Besok kamu datang, kan?",
+            "kana": {
+              "japanese": "あした くる[でしょう]？"
+            }
+          },
+          {
+            "japanese": "あの 人は 先生[でしょう]？",
+            "romaji": "Ano hito wa sensei deshou?",
+            "translation": "Orang itu guru, kan?",
+            "kana": {
+              "japanese": "あの ひとは せんせい[でしょう]？"
+            }
+          }
+        ]
+      },
+      {
+        "id": "21-4",
+        "pattern": "場所 で 行事 が あります",
+        "meaning": "Menyebut lokasi acara atau peristiwa",
+        "formula": "Tempat + で + acara／peristiwa + が あります",
+        "point": "Pakai で untuk menyebut di mana acara berlangsung atau peristiwa terjadi.",
+        "tip": "Untuk keberadaan benda di tempat, gunakan に seperti pada Bab 10.",
+        "examples": [
+          {
+            "japanese": "公園[で] お祭り[が あります]。",
+            "romaji": "Kouen de omatsuri ga arimasu.",
+            "translation": "Ada festival di taman.",
+            "kana": {
+              "japanese": "こうえん[で] おまつり[が あります]。"
+            }
+          },
+          {
+            "japanese": "昨日、学校[で] コンサート[が ありました]。",
+            "romaji": "Kinou, gakkou de konsaato ga arimashita.",
+            "translation": "Kemarin ada konser di sekolah.",
+            "kana": {
+              "japanese": "きのう、がっこう[で] コンサート[が ありました]。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "ばしょ で ぎょうじ が あります"
+        }
+      },
+      {
+        "id": "21-5",
+        "pattern": "場面 で",
+        "meaning": "Menyebut situasi tempat tindakan berlangsung",
+        "formula": "Acara／situasi + で + tindakan",
+        "point": "Partikel で juga bisa menandai situasi tempat suatu tindakan dilakukan, seperti saat rapat atau di sebuah acara.",
+        "tip": "Kata sebelum で menjawab “dalam acara atau situasi apa?”.",
+        "examples": [
+          {
+            "japanese": "会議[で] 意見を 言いました。",
+            "romaji": "Kaigi de iken o iimashita.",
+            "translation": "Saya menyampaikan pendapat dalam rapat.",
+            "kana": {
+              "japanese": "かいぎ[で] いけんを いいました。"
+            }
+          },
+          {
+            "japanese": "パーティー[で] 友達に 会いました。",
+            "romaji": "Paatii de tomodachi ni aimashita.",
+            "translation": "Saya bertemu teman di pesta.",
+            "kana": {
+              "japanese": "パーティー[で] ともだちに あいました。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "ばめん で"
+        }
+      },
+      {
+        "id": "21-6",
+        "pattern": "N でも V",
+        "meaning": "Memberi saran dengan satu contoh",
+        "formula": "Pilihan yang dicontohkan + でも + kata kerja",
+        "point": "Pakai でも setelah kata benda untuk menawarkan sesuatu sebagai salah satu kemungkinan.",
+        "tip": "Dalam ajakan, nuansanya mirip “mau … atau yang lain?”.",
+        "examples": [
+          {
+            "japanese": "お茶[でも] 飲みませんか。",
+            "romaji": "Ocha demo nomimasen ka.",
+            "translation": "Mau minum teh atau yang lain?",
+            "kana": {
+              "japanese": "おちゃ[でも] のみませんか。"
+            }
+          },
+          {
+            "japanese": "映画[でも] 見ましょうか。",
+            "romaji": "Eiga demo mimashou ka.",
+            "translation": "Bagaimana kalau kita nonton film atau semacamnya?",
+            "kana": {
+              "japanese": "えいが[でも] みましょうか。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "21-7",
+        "pattern": "V ないと…",
+        "meaning": "Menyatakan “harus” dengan singkat",
+        "formula": "Kata kerja bentuk ない + と…",
+        "point": "Dalam percakapan, ～ないと… sering berarti “harus …”, dengan akibatnya dibiarkan tersirat.",
+        "tip": "Bentuk lengkap yang sepadan adalah ～ないといけません.",
+        "examples": [
+          {
+            "japanese": "もう [帰らないと]…。",
+            "romaji": "Mou kaeranai to…",
+            "translation": "Saya harus pulang sekarang….",
+            "kana": {
+              "japanese": "もう [かえらないと]…。"
+            }
+          },
+          {
+            "japanese": "明日は 試験だから、[勉強しないと]…。",
+            "romaji": "Ashita wa shiken da kara, benkyou shinai to…",
+            "translation": "Karena besok ujian, saya harus belajar….",
+            "kana": {
+              "japanese": "あしたは しけんだから、[べんきょうしないと]…。"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 22,
+    "title": "Modifikasi Kata Benda",
+    "description": "Menjelaskan benda atau orang dengan anak kalimat dan mengusulkan kegiatan bersama.",
+    "patterns": [
+      {
+        "id": "22-1",
+        "pattern": "普通形の節 ＋ N",
+        "meaning": "Menerangkan kata benda dengan anak kalimat",
+        "formula": "Anak kalimat bentuk biasa + N",
+        "point": "Letakkan anak kalimat sebelum kata benda yang diterangkan, misalnya “buku yang saya beli”.",
+        "tip": "Jika subjek anak kalimat disebut, gunakan が. Kata benda yang diterangkan tetap bisa menjadi topik, subjek, atau objek kalimat utama.",
+        "examples": [
+          {
+            "japanese": "これは 父[が 作った] 机です。",
+            "romaji": "Kore wa chichi ga tsukutta tsukue desu.",
+            "translation": "Ini meja yang dibuat ayah saya.",
+            "kana": {
+              "japanese": "これは ちち[が つくった] つくえです。"
+            }
+          },
+          {
+            "japanese": "昨日 [買った] 本を 読みます。",
+            "romaji": "Kinou katta hon o yomimasu.",
+            "translation": "Saya akan membaca buku yang saya beli kemarin.",
+            "kana": {
+              "japanese": "きのう [かった] ほんを よみます。"
+            }
+          },
+          {
+            "japanese": "ここに [住んでいる] 人は 先生です。",
+            "romaji": "Koko ni sunde iru hito wa sensei desu.",
+            "translation": "Orang yang tinggal di sini adalah guru.",
+            "kana": {
+              "japanese": "ここに [すんでいる] ひとは せんせいです。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "ふつうけいのせつ ＋ N"
+        }
+      },
+      {
+        "id": "22-2",
+        "pattern": "辞書形 ＋ 時間／約束／用事",
+        "meaning": "Menyebut waktu, janji, atau urusan",
+        "formula": "Kata kerja bentuk kamus + 時間／約束／用事 + が あります／ありません",
+        "point": "Letakkan kegiatan dalam bentuk kamus sebelum 時間, 約束, atau 用事 untuk menjelaskan waktu, janji, atau urusan yang dimaksud.",
+        "tip": "Kata kerja penjelas langsung diikuti kata benda.",
+        "examples": [
+          {
+            "japanese": "本を [読む時間]が ありません。",
+            "romaji": "Hon o yomu jikan ga arimasen.",
+            "translation": "Saya tidak punya waktu untuk membaca buku.",
+            "kana": {
+              "japanese": "ほんを [よむじかん]が ありません。"
+            }
+          },
+          {
+            "japanese": "友達と [会う約束]が あります。",
+            "romaji": "Tomodachi to au yakusoku ga arimasu.",
+            "translation": "Saya punya janji bertemu teman.",
+            "kana": {
+              "japanese": "ともだちと [あうやくそく]が あります。"
+            }
+          },
+          {
+            "japanese": "郵便局へ [行く用事]が あります。",
+            "romaji": "Yuubinkyoku e iku youji ga arimasu.",
+            "translation": "Saya ada keperluan pergi ke kantor pos.",
+            "kana": {
+              "japanese": "ゆうびんきょくへ [いくようじ]が あります。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "じしょけい ＋ じかん／やくそく／ようじ",
+          "formula": "Kata kerja bentuk kamus + じかん／やくそく／ようじ + が あります／ありません",
+          "point": "Letakkan kegiatan dalam bentuk kamus sebelum じかん, やくそく, atau ようじ untuk menjelaskan waktu, janji, atau urusan yang dimaksud."
+        }
+      },
+      {
+        "id": "22-3",
+        "pattern": "V ましょうか",
+        "meaning": "Mengusulkan kegiatan bersama",
+        "formula": "Pangkal bentuk ます + ましょうか",
+        "point": "Pakai ましょうか untuk mengusulkan supaya kamu dan lawan bicara melakukan sesuatu bersama.",
+        "tip": "Konteks menentukan apakah pembicara mengajak bersama atau menawarkan diri untuk membantu seperti pada Bab 14.",
+        "examples": [
+          {
+            "japanese": "今から 部屋を 見に 行き[ましょうか]。",
+            "romaji": "Ima kara heya o mi ni ikimashou ka.",
+            "translation": "Bagaimana kalau kita pergi melihat kamarnya sekarang?",
+            "kana": {
+              "japanese": "いまから へやを みに いき[ましょうか]。"
+            }
+          },
+          {
+            "japanese": "次の 駅で 降り[ましょうか]。",
+            "romaji": "Tsugi no eki de orimashou ka.",
+            "translation": "Bagaimana kalau kita turun di stasiun berikutnya?",
+            "kana": {
+              "japanese": "つぎの えきで おり[ましょうか]。"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 23,
+    "title": "Saat & Ketika",
+    "description": "Menyebut kapan sesuatu terjadi, memberi petunjuk, dan menjelaskan jalur perjalanan.",
+    "patterns": [
+      {
+        "id": "23-1",
+        "pattern": "～とき、～",
+        "meaning": "Menjelaskan “saat” atau “ketika”",
+        "formula": "V kamus／V ない／sifat い／sifat な + な／N + の → とき",
+        "point": "Letakkan keadaan atau kegiatan sebelum とき untuk memberi konteks waktu bagi kalimat utama.",
+        "tip": "Contohnya 暇なとき berarti “saat senggang”, dan 子どものとき berarti “waktu masih kecil”.",
+        "examples": [
+          {
+            "japanese": "寒い[とき]、温かい お茶を 飲みます。",
+            "romaji": "Samui toki, atatakai ocha o nomimasu.",
+            "translation": "Saat kedinginan, saya minum teh hangat.",
+            "kana": {
+              "japanese": "さむい[とき]、あたたかい おちゃを のみます。"
+            }
+          },
+          {
+            "japanese": "暇[なとき]、絵を 描きます。",
+            "romaji": "Hima na toki, e o kakimasu.",
+            "translation": "Saat senggang, saya menggambar.",
+            "kana": {
+              "japanese": "ひま[なとき]、えを かきます。"
+            }
+          },
+          {
+            "japanese": "子ども[のとき]、海で よく 泳ぎました。",
+            "romaji": "Kodomo no toki, umi de yoku oyogimashita.",
+            "translation": "Waktu kecil, saya sering berenang di laut.",
+            "kana": {
+              "japanese": "こども[のとき]、うみで よく およぎました。"
+            }
+          }
+        ],
+        "kana": {
+          "tip": "Contohnya ひまなとき berarti “saat senggang”, dan こどものとき berarti “waktu masih kecil”."
+        }
+      },
+      {
+        "id": "23-2",
+        "pattern": "V 辞書形／た形 ＋ とき",
+        "meaning": "Membedakan kejadian sebelum dan sesudah",
+        "formula": "V bentuk kamus + とき／V bentuk た + とき",
+        "point": "Bentuk kamus menunjukkan tindakan belum selesai pada saat kejadian utama. Bentuk た menunjukkan tindakan sudah terjadi atau selesai saat itu.",
+        "tip": "Bandingkan 家を出るとき (saat mau keluar rumah) dan 家を出たとき (saat sudah keluar rumah).",
+        "examples": [
+          {
+            "japanese": "家を [出るとき]、電気を 消しました。",
+            "romaji": "Ie o deru toki, denki o keshimashita.",
+            "translation": "Saat mau keluar rumah, saya mematikan lampu.",
+            "kana": {
+              "japanese": "いえを [でるとき]、でんきを けしました。"
+            }
+          },
+          {
+            "japanese": "家を [出たとき]、雨が 降り始めました。",
+            "romaji": "Ie o deta toki, ame ga furihajimemashita.",
+            "translation": "Saat saya sudah keluar rumah, hujan mulai turun.",
+            "kana": {
+              "japanese": "いえを [でたとき]、あめが ふりはじめました。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "V じしょけい／たけい ＋ とき",
+          "tip": "Bandingkan いえをでるとき (saat mau keluar rumah) dan いえをでたとき (saat sudah keluar rumah)."
+        }
+      },
+      {
+        "id": "23-3",
+        "pattern": "V 辞書形 ＋ と、～",
+        "meaning": "Menjelaskan hasil yang otomatis",
+        "formula": "V bentuk kamus + と、+ hasil",
+        "point": "Pakai と saat suatu tindakan otomatis menimbulkan hasil, seperti dalam petunjuk arah atau cara kerja alat.",
+        "tip": "Untuk ajakan atau permintaan yang bersyarat, gunakan ～たら seperti pada Bab 25.",
+        "examples": [
+          {
+            "japanese": "この ボタンを 押す[と]、ドアが 開きます。",
+            "romaji": "Kono botan o osu to, doa ga akimasu.",
+            "translation": "Kalau tombol ini ditekan, pintunya terbuka.",
+            "kana": {
+              "japanese": "この ボタンを おす[と]、ドアが あきます。"
+            }
+          },
+          {
+            "japanese": "この 道を まっすぐ 行く[と]、駅が あります。",
+            "romaji": "Kono michi o massugu iku to, eki ga arimasu.",
+            "translation": "Kalau lurus lewat jalan ini, ada stasiun.",
+            "kana": {
+              "japanese": "この みちを まっすぐ いく[と]、えきが あります。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "V じしょけい ＋ と、～"
+        }
+      },
+      {
+        "id": "23-4",
+        "pattern": "N が 形容詞",
+        "meaning": "Menunjukkan apa yang memiliki suatu sifat",
+        "formula": "N + が + kata sifat",
+        "point": "Pakai が saat menyebut sifat yang kamu amati langsung, misalnya suara yang terdengar kecil.",
+        "tip": "Dalam anak kalimat seperti 道が狭いとき, が menandai hal yang sifatnya sedang dijelaskan.",
+        "examples": [
+          {
+            "japanese": "道[が] 狭い とき、ゆっくり 運転します。",
+            "romaji": "Michi ga semai toki, yukkuri unten shimasu.",
+            "translation": "Saat jalannya sempit, saya menyetir pelan-pelan.",
+            "kana": {
+              "japanese": "みち[が] せまい とき、ゆっくり うんてんします。"
+            }
+          },
+          {
+            "japanese": "音[が] 小さいです。",
+            "romaji": "Oto ga chiisai desu.",
+            "translation": "Suaranya pelan.",
+            "kana": {
+              "japanese": "おと[が] ちいさいです。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "N が けいようし",
+          "tip": "Dalam anak kalimat seperti みちがせまいとき, が menandai hal yang sifatnya sedang dijelaskan."
+        }
+      },
+      {
+        "id": "23-5",
+        "pattern": "場所 を 移動の動詞",
+        "meaning": "Menunjukkan jalur yang dilalui",
+        "formula": "Jalur／area + を + kata kerja gerak",
+        "point": "Partikel を bisa menunjukkan jalan, jembatan, atau area yang dilalui saat bergerak.",
+        "tip": "Pola ini sering dipakai bersama 渡ります, 通ります, atau 歩きます.",
+        "examples": [
+          {
+            "japanese": "橋[を] 渡ります。",
+            "romaji": "Hashi o watarimasu.",
+            "translation": "Saya menyeberangi jembatan.",
+            "kana": {
+              "japanese": "はし[を] わたります。"
+            }
+          },
+          {
+            "japanese": "毎朝 公園[を] 散歩します。",
+            "romaji": "Maiasa kouen o sanpo shimasu.",
+            "translation": "Saya berjalan-jalan melalui taman setiap pagi.",
+            "kana": {
+              "japanese": "まいあさ こうえん[を] さんぽします。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "ばしょ を いどうのどうし",
+          "tip": "Pola ini sering dipakai bersama わたります, とおります, atau あるきます."
+        }
+      }
+    ]
+  },
+  {
+    "number": 24,
+    "title": "Memberi Bantuan",
+    "description": "Menjelaskan siapa yang memberi sesuatu atau membantu, dan siapa yang menerimanya.",
+    "patterns": [
+      {
+        "id": "24-1",
+        "pattern": "人 が N を くれます",
+        "meaning": "Menyebut pemberian kepada kita",
+        "formula": "Pemberi + が／は + penerima + に + benda + を + くれます",
+        "point": "Pakai くれます saat orang lain memberi sesuatu kepada kamu atau keluargamu.",
+        "tip": "Jika kamu yang memberi sesuatu kepada orang lain, gunakan あげます seperti pada Bab 7.",
+        "examples": [
+          {
+            "japanese": "友達が わたしに 本を [くれました]。",
+            "romaji": "Tomodachi ga watashi ni hon o kuremashita.",
+            "translation": "Teman saya memberi saya buku.",
+            "kana": {
+              "japanese": "ともだちが わたしに ほんを [くれました]。"
+            }
+          },
+          {
+            "japanese": "田中さんは 妹に 花を [くれました]。",
+            "romaji": "Tanaka-san wa imouto ni hana o kuremashita.",
+            "translation": "Tanaka memberi bunga kepada adik perempuan saya.",
+            "kana": {
+              "japanese": "たなかさんは いもうとに はなを [くれました]。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "ひと が N を くれます"
+        }
+      },
+      {
+        "id": "24-2",
+        "pattern": "V て ＋ あげます／もらいます／くれます",
+        "meaning": "Menunjukkan arah bantuan",
+        "formula": "V bentuk て + あげます／もらいます／くれます",
+        "point": "てあげます berarti pelaku membantu orang lain. てもらいます menyoroti penerima bantuan, sedangkan てくれます menyoroti orang yang membantu kita.",
+        "tip": "Untuk menawarkan bantuan kepada atasan, ～ましょうか biasanya lebih sopan daripada ～てあげます.",
+        "examples": [
+          {
+            "japanese": "わたしは 弟の 宿題を 見[てあげました]。",
+            "romaji": "Watashi wa otouto no shukudai o mite agemashita.",
+            "translation": "Saya membantu mengecek PR adik laki-laki saya.",
+            "kana": {
+              "japanese": "わたしは おとうとの しゅくだいを み[てあげました]。"
+            }
+          },
+          {
+            "japanese": "わたしは 友達に 写真を 撮っ[てもらいました]。",
+            "romaji": "Watashi wa tomodachi ni shashin o totte moraimashita.",
+            "translation": "Saya mendapat bantuan teman untuk mengambil foto.",
+            "kana": {
+              "japanese": "わたしは ともだちに しゃしんを とっ[てもらいました]。"
+            }
+          },
+          {
+            "japanese": "姉が 駅まで 送っ[てくれました]。",
+            "romaji": "Ane ga eki made okutte kuremashita.",
+            "translation": "Kakak perempuan saya mengantar saya sampai stasiun.",
+            "kana": {
+              "japanese": "あねが えきまで おくっ[てくれました]。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "24-3",
+        "pattern": "N₁ は N₂ が V",
+        "meaning": "Menjelaskan siapa yang melakukan sesuatu pada topik",
+        "formula": "Objek yang sudah dibicarakan + は + pelaku + が + V",
+        "point": "Saat benda yang dibicarakan dijadikan topik dengan は, gunakan が untuk menunjukkan siapa yang melakukan tindakannya.",
+        "tip": "Kalau bendanya sudah jelas, topik dengan は bisa dihilangkan saat menjawab.",
+        "examples": [
+          {
+            "japanese": "この マフラー[は] 姉[が] 編んでくれました。",
+            "romaji": "Kono mafuraa wa ane ga ande kuremashita.",
+            "translation": "Syal ini kakak perempuan saya yang merajutkannya untuk saya.",
+            "kana": {
+              "japanese": "この マフラー[は] あね[が] あんでくれました。"
+            }
+          },
+          {
+            "japanese": "この お菓子は だれが 作りましたか。 ― 弟[が] 作りました。",
+            "romaji": "Kono okashi wa dare ga tsukurimashita ka. — Otouto ga tsukurimashita.",
+            "translation": "Siapa yang membuat kudapan ini? — Adik laki-laki saya.",
+            "kana": {
+              "japanese": "この おかしは だれが つくりましたか。 ― おとうと[が] つくりました。"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 25,
+    "title": "Pengandaian",
+    "description": "Menyatakan syarat, urutan, atau hasil yang tetap berlaku meski keadaannya berbeda.",
+    "patterns": [
+      {
+        "id": "25-1",
+        "pattern": "普通形の過去 ＋ ら、～",
+        "meaning": "Menyatakan syarat “kalau”",
+        "formula": "Bentuk biasa lampau + ら、+ hasil／keinginan／permintaan",
+        "point": "Tambahkan ら pada bentuk biasa lampau untuk menyatakan syarat, seperti “kalau murah”.",
+        "tip": "Contohnya 行ったら, 行かなかったら, 安かったら, dan 暇だったら. Kamu bisa menyampaikan ajakan atau permintaan setelah ～たら.",
+        "examples": [
+          {
+            "japanese": "時間が あっ[たら]、本を 読みたいです。",
+            "romaji": "Jikan ga attara, hon o yomitai desu.",
+            "translation": "Kalau ada waktu, saya ingin membaca buku.",
+            "kana": {
+              "japanese": "じかんが あっ[たら]、ほんを よみたいです。"
+            }
+          },
+          {
+            "japanese": "安かっ[たら]、この 時計を 買います。",
+            "romaji": "Yasukattara, kono tokei o kaimasu.",
+            "translation": "Kalau murah, saya akan membeli jam ini.",
+            "kana": {
+              "japanese": "やすかっ[たら]、この とけいを かいます。"
+            }
+          },
+          {
+            "japanese": "暇だっ[たら]、一緒に 散歩しませんか。",
+            "romaji": "Hima dattara, issho ni sanpo shimasen ka.",
+            "translation": "Kalau senggang, mau jalan-jalan bersama?",
+            "kana": {
+              "japanese": "ひまだっ[たら]、いっしょに さんぽしませんか。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "ふつうけいのかこ ＋ ら、～",
+          "tip": "Contohnya いったら, いかなかったら, やすかったら, dan ひまだったら. Kamu bisa menyampaikan ajakan atau permintaan setelah ～たら."
+        }
+      },
+      {
+        "id": "25-2",
+        "pattern": "V たら、～",
+        "meaning": "Menyatakan “setelah” atau “begitu sudah”",
+        "formula": "Kata kerja bentuk た + ら、+ kelanjutan",
+        "point": "Kalau kejadian pertama memang akan terjadi, ～たら bisa berarti “begitu sudah …” atau “setelah …”.",
+        "tip": "Kejadian di bagian kedua menyusul setelah kejadian pertama selesai.",
+        "examples": [
+          {
+            "japanese": "駅に 着い[たら]、電話してください。",
+            "romaji": "Eki ni tsuitara, denwa shite kudasai.",
+            "translation": "Tolong telepon setelah sampai di stasiun.",
+            "kana": {
+              "japanese": "えきに つい[たら]、でんわしてください。"
+            }
+          },
+          {
+            "japanese": "宿題が 終わっ[たら]、遊びましょう。",
+            "romaji": "Shukudai ga owattara, asobimashou.",
+            "translation": "Ayo bermain setelah PR selesai.",
+            "kana": {
+              "japanese": "しゅくだいが おわっ[たら]、あそびましょう。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "25-3",
+        "pattern": "～ても／～でも",
+        "meaning": "Menyatakan “walaupun”",
+        "formula": "V て／V なくて／sifat い → くて／sifat な atau N → で + も",
+        "point": "Gunakan ～ても atau ～でも ketika hasil tetap berlaku walau syaratnya berbeda dari yang diharapkan.",
+        "tip": "Bentuk negatif kata kerja menggunakan ～なくても, misalnya 行かなくても.",
+        "examples": [
+          {
+            "japanese": "雨が 降っ[ても]、出かけます。",
+            "romaji": "Ame ga futte mo, dekakemasu.",
+            "translation": "Walaupun hujan, saya tetap akan keluar.",
+            "kana": {
+              "japanese": "あめが ふっ[ても]、でかけます。"
+            }
+          },
+          {
+            "japanese": "高く[ても]、その 靴を 買いたいです。",
+            "romaji": "Takakute mo, sono kutsu o kaitai desu.",
+            "translation": "Walaupun mahal, saya ingin membeli sepatu itu.",
+            "kana": {
+              "japanese": "たかく[ても]、その くつを かいたいです。"
+            }
+          },
+          {
+            "japanese": "日曜日[でも]、仕事を します。",
+            "romaji": "Nichiyoubi demo, shigoto o shimasu.",
+            "translation": "Walaupun hari Minggu, saya tetap bekerja.",
+            "kana": {
+              "japanese": "にちようび[でも]、しごとを します。"
+            }
+          }
+        ],
+        "kana": {
+          "tip": "Bentuk negatif kata kerja menggunakan ～なくても, misalnya いかなくても."
+        }
+      },
+      {
+        "id": "25-4",
+        "pattern": "もし ～たら",
+        "meaning": "Menegaskan bahwa sesuatu hanya pengandaian",
+        "formula": "もし + syarat ～たら、+ kelanjutan",
+        "point": "Letakkan もし di awal untuk menegaskan bahwa situasi yang kamu sebut masih berupa dugaan atau pengandaian.",
+        "tip": "もし tidak wajib. Kalimat dengan ～たら sudah bisa menyatakan syarat.",
+        "examples": [
+          {
+            "japanese": "[もし] 雨が 降っ[たら]、うちに います。",
+            "romaji": "Moshi ame ga futtara, uchi ni imasu.",
+            "translation": "Kalau ternyata hujan, saya akan di rumah.",
+            "kana": {
+              "japanese": "[もし] あめが ふっ[たら]、うちに います。"
+            }
+          },
+          {
+            "japanese": "[もし] お金が 十分 あっ[たら]、船で 旅行したいです。",
+            "romaji": "Moshi okane ga juubun attara, fune de ryokou shitai desu.",
+            "translation": "Kalau punya cukup uang, saya ingin bepergian naik kapal.",
+            "kana": {
+              "japanese": "[もし] おかねが じゅうぶん あっ[たら]、ふねで りょこうしたいです。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "25-5",
+        "pattern": "従属節の主語 ＋ が",
+        "meaning": "Menandai subjek anak kalimat",
+        "formula": "Subjek anak kalimat + が + V／sifat + たら／ても",
+        "point": "Jika subjek bagian syarat disebut, gunakan が untuk menandainya, misalnya 友達が来たら.",
+        "tip": "Aturan serupa berlaku pada anak kalimat dengan ～とき dan ～てから.",
+        "examples": [
+          {
+            "japanese": "友達[が] 来たら、一緒に 晩ごはんを 食べます。",
+            "romaji": "Tomodachi ga kitara, issho ni bangohan o tabemasu.",
+            "translation": "Kalau teman saya datang, kami akan makan malam bersama.",
+            "kana": {
+              "japanese": "ともだち[が] きたら、いっしょに ばんごはんを たべます。"
+            }
+          },
+          {
+            "japanese": "弟[が] 行かなくても、わたしは 行きます。",
+            "romaji": "Otouto ga ikanakute mo, watashi wa ikimasu.",
+            "translation": "Walaupun adik laki-laki saya tidak pergi, saya tetap akan pergi.",
+            "kana": {
+              "japanese": "おとうと[が] いかなくても、わたしは いきます。"
+            }
+          }
+        ],
+        "kana": {
+          "pattern": "じゅうぞくせつのしゅご ＋ が",
+          "point": "Jika subjek bagian syarat disebut, gunakan が untuk menandainya, misalnya ともだちがきたら."
+        }
+      }
+    ]
+  }
+]
+  </script>
+
+  <script>
+    const chapters = JSON.parse(document.querySelector('#chapter-data').textContent);
+    const phases = ['Cover Bab', 'List Bunpo', 'Penjelasan Pola', 'Contoh Kalimat'];
+    const storageKey = 'bunpo-deck-v1';
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+
+    function readProgress() {
+      try {
+        return JSON.parse(localStorage.getItem(storageKey)) || {};
+      } catch {
+        return {};
+      }
+    }
+
+    const saved = readProgress();
+    const completed = new Set(Array.isArray(saved.completed) ? saved.completed : []);
+    let chapter = chapters.find(item => item.number === saved.chapter) || chapters[0];
+    let phase = 0;
+    let activePattern = null;
+
+    const groupPills = document.querySelector('#group-pills');
+    const chapterPills = document.querySelector('#chapter-pills');
+    let displayedGroup = null;
+    const lastChapterByGroup = new Map();
+    const toggle = document.querySelector('#hide-romaji');
+    const kanaToggle = document.querySelector('#show-kana');
+    const brandMark = document.querySelector('.brand-mark');
+    const deck = document.querySelector('#deck');
+    const content = document.querySelector('#card-body');
+    const progress = document.querySelector('#progress');
+    const meta = document.querySelector('#phase-line');
+    const previous = document.querySelector('#previous');
+    const next = document.querySelector('#next');
+    const navHint = document.querySelector('#nav-hint');
+    const announcement = document.querySelector('#announcement');
+
+    const iconPaths = {
+      left: 'M19 12H5m7 7-7-7 7-7',
+      right: 'M5 12h14m-7-7 7 7-7 7',
+      check: 'm5 12 4 4L19 6'
+    };
+
+    function icon(name) {
+      return `<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${iconPaths[name]}"/></svg>`;
+    }
+
+    function escapeText(value) {
+      return String(value).replace(/[&<>"']/g, character => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[character]);
+    }
+
+    function studyText(entry, field) {
+      const reading = kanaToggle.checked ? entry.kana?.[field] : undefined;
+      return reading ?? entry[field];
+    }
+
+    function updateBrandMark() {
+      brandMark.textContent = kanaToggle.checked ? 'ぶん' : '文';
+      brandMark.classList.toggle('kana', kanaToggle.checked);
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify({
+          chapter: chapter.number,
+          completed: [...completed],
+          hideRomaji: toggle.checked,
+          showKana: kanaToggle.checked
+        }));
+      } catch {
+        // Belajar tetap bisa dilanjutkan saat penyimpanan lokal tidak tersedia.
+      }
+    }
+
+    function chapterGroup(number) {
+      return Math.ceil(number / 5);
+    }
+
+    function groupLabel(group) {
+      return `Bab ${5 * group - 4}–${5 * group}`;
+    }
+
+    function makeGroupPills() {
+      for (let group = 1; group <= 5; group++) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.group = group;
+        button.textContent = groupLabel(group);
+        button.setAttribute('aria-controls', 'chapter-pills');
+        groupPills.append(button);
+      }
+    }
+
+    function renderChapterPills() {
+      const group = chapterGroup(chapter.number);
+      if (displayedGroup !== group) {
+        displayedGroup = group;
+        for (const button of groupPills.children) {
+          button.setAttribute('aria-pressed', Number(button.dataset.group) === group);
+        }
+        const buttons = chapters.filter(item => chapterGroup(item.number) === group).map(item => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.dataset.chapter = item.number;
+          button.textContent = `Bab ${item.number}`;
+          button.setAttribute('aria-label', item.patterns.length ? button.textContent : `${button.textContent}, materi belum tersedia`);
+          button.classList.toggle('empty', !item.patterns.length);
+          return button;
+        });
+        chapterPills.replaceChildren(...buttons);
+      }
+      for (const button of chapterPills.children) {
+        const item = chapters[Number(button.dataset.chapter) - 1];
+        button.title = studyText(item, 'title');
+        button.setAttribute('aria-current', item === chapter);
+      }
+    }
+
+    function completionLabel() {
+      const count = chapter.patterns.filter(pattern => completed.has(pattern.id)).length;
+      return chapter.patterns.length ? `${count}/${chapter.patterns.length} selesai` : 'Belum tersedia';
+    }
+
+    function coverCard() {
+      const available = chapter.patterns.length > 0;
+      const number = String(chapter.number).padStart(2, '0');
+      return `
+        <div class="cover">
+          <div class="cover-top">
+            <span class="group">${groupLabel(chapterGroup(chapter.number))}</span>
+            <p class="completion">${completionLabel()}</p>
+          </div>
+          <div class="cover-copy">
+            <span class="cover-number" aria-hidden="true">${number}</span>
+            <p class="chapter-number">Bab ${number}</p>
+            <h2 id="card-title" tabindex="-1">${escapeText(studyText(chapter, 'title'))}</h2>
+            <p class="cover-description">${escapeText(studyText(chapter, 'description') || 'Materi bab ini belum tersedia. Pilih bab lain untuk mulai belajar.')}</p>
+            ${available ? `<p class="pattern-count">${chapter.patterns.length} pola bunpo</p>` : ''}
+          </div>
+          ${available ? `<button class="primary" type="button" data-action="next">Mulai Belajar ${icon('right')}</button>` : ''}
+        </div>`;
+    }
+
+    function listCard() {
+      return `
+        <div class="list-top">
+          <div>
+            <h2 class="section-title" id="card-title" tabindex="-1">List Bunpo</h2>
+            <p class="section-help">Pilih pola yang ingin kamu pelajari.</p>
+          </div>
+          <p class="completion">${completionLabel()}</p>
+        </div>
+        <ol class="patterns">${chapter.patterns.map((pattern, index) => {
+          const done = completed.has(pattern.id);
+          return `
+            <li><button class="pattern-row${done ? ' is-done' : ''}" type="button" data-pattern="${index}">
+              <span class="row-number${done ? ' done' : ''}" aria-hidden="true">${done ? icon('check') : index + 1}</span>
+              <span class="row-label">
+                <strong lang="ja">${escapeText(studyText(pattern, 'pattern'))}</strong>
+                <small>${escapeText(studyText(pattern, 'meaning'))}</small>
+                ${done ? '<span class="sr-only">Sudah selesai</span>' : ''}
+              </span>
+              <span class="row-end" aria-hidden="true">${icon('right')}</span>
+            </button></li>`;
+        }).join('')}</ol>`;
+    }
+
+    function topicHeader(examples) {
+      const position = chapter.patterns.indexOf(activePattern) + 1;
+      return `
+        <div class="topic">
+          <div class="topic-top">
+            <span class="pattern-index">Pola ${position}/${chapter.patterns.length} · ${examples ? 'Contoh' : 'Penjelasan'}</span>
+            <button class="back-link" type="button" data-action="list">${icon('left')} List Bunpo</button>
+          </div>
+          <h2 class="section-title" id="card-title" tabindex="-1" lang="ja">
+            ${examples ? '<span class="sr-only" lang="id">Contoh untuk </span>' : ''}${escapeText(studyText(activePattern, 'pattern'))}
+          </h2>
+          <p class="section-help">${escapeText(studyText(activePattern, 'meaning'))}</p>
+        </div>`;
+    }
+
+    function explanationCard() {
+      return `${topicHeader(false)}
+        <dl class="notes">
+          <div class="note"><dt>Rumus</dt><dd>${escapeText(studyText(activePattern, 'formula'))}</dd></div>
+          <div class="note"><dt>Intinya</dt><dd>${escapeText(studyText(activePattern, 'point'))}</dd></div>
+          <div class="note"><dt>Ingat</dt><dd>${escapeText(studyText(activePattern, 'tip'))}</dd></div>
+        </dl>
+        <div class="card-actions"><button class="primary" type="button" data-action="next">Lihat Contoh ${icon('right')}</button></div>`;
+    }
+
+    function examplesCard() {
+      return `${topicHeader(true)}
+        <ol class="examples">${activePattern.examples.map((example, index) => `
+          <li class="example">
+            <p class="example-tag">Contoh ${index + 1}</p>
+            <p lang="ja">${escapeText(studyText(example, 'japanese')).replace(/\[([^\[\]]+)\]/g, '<mark>$1</mark>')}</p>
+            <p class="romaji" lang="ja-Latn"${toggle.checked ? ' hidden' : ''}>${escapeText(example.romaji)}</p>
+            <p class="translation">${escapeText(studyText(example, 'translation'))}</p>
+          </li>`).join('')}</ol>
+        <div class="card-actions"><button class="primary" type="button" data-action="next">Selesai &amp; Kembali ke List Bunpo <span aria-hidden="true">↺</span></button></div>`;
+    }
+
+    function animateOutgoing(direction) {
+      if (!direction || motion.matches) return;
+      const outgoing = deck.cloneNode(true);
+      outgoing.inert = true;
+      outgoing.setAttribute('aria-hidden', 'true');
+      outgoing.removeAttribute('id');
+      outgoing.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'));
+      outgoing.classList.remove('card-enter');
+      outgoing.classList.add('card-exit');
+      outgoing.style.height = `${deck.offsetHeight}px`;
+      const from = getComputedStyle(deck);
+      deck.before(outgoing);
+      const animation = outgoing.animate([
+        {opacity: from.opacity, transform: from.transform},
+        {opacity: 0, transform: `translateX(${direction * -42}px) rotate(${direction * -2}deg)`}
+      ], {duration: 150, easing: 'ease-out', fill: 'forwards'});
+      animation.finished.then(() => outgoing.remove(), () => outgoing.remove());
+    }
+
+    function render(direction = 0, restorePattern = false) {
+      const focusInCard = content.contains(document.activeElement);
+      const available = chapter.patterns.length > 0;
+      const cards = [coverCard, listCard, explanationCard, examplesCard];
+      animateOutgoing(direction);
+      deck.classList.remove('card-enter');
+      deck.style.removeProperty('transform');
+      if (direction && !motion.matches) {
+        deck.style.setProperty('--incoming', `${direction * 42}px`);
+        void deck.offsetWidth;
+        deck.classList.add('card-enter');
+      }
+
+      document.documentElement.dataset.group = chapterGroup(chapter.number);
+      renderChapterPills();
+      progress.setAttribute('aria-valuenow', phase + 1);
+      progress.setAttribute('aria-valuetext', `Kartu ${phase + 1} dari 4 · ${phases[phase]}`);
+      [...progress.children].forEach((segment, index) => {
+        segment.classList.toggle('filled', index <= phase);
+        segment.classList.toggle('current', index === phase);
+      });
+      meta.firstElementChild.textContent = `Bab ${chapter.number}`;
+      meta.lastElementChild.textContent = phases[phase];
+
+      content.innerHTML = `<div>${cards[phase]()}</div>`;
+      previous.disabled = phase === 0;
+      next.disabled = !available;
+      next.setAttribute('aria-label', phase === 3 ? 'Selesaikan pola dan kembali ke daftar' : 'Kartu berikutnya');
+      const nextText = ['Lihat List Bunpo', 'Buka Pola', 'Lihat Contoh', 'Selesai & Kembali'];
+      next.innerHTML = available ? `${nextText[phase]} ${icon('right')}` : `Lanjut ${icon('right')}`;
+      navHint.hidden = !available;
+
+      if (restorePattern && activePattern) {
+        const index = chapter.patterns.indexOf(activePattern);
+        const row = content.querySelector(`[data-pattern="${index}"]`);
+        row.focus({preventScroll: true});
+        const header = document.querySelector('.site-header');
+        const bounds = row.getBoundingClientRect();
+        if (bounds.top < header.offsetHeight || bounds.bottom > innerHeight) {
+          row.scrollIntoView({block: 'center'});
+        }
+      } else if (focusInCard || document.activeElement === previous && previous.disabled) {
+        content.querySelector('#card-title').focus({preventScroll: true});
+      }
+    }
+
+    function scrollToCard() {
+      if (deck.getBoundingClientRect().top < document.querySelector('.site-header').offsetHeight) {
+        deck.scrollIntoView({block: 'start', behavior: motion.matches ? 'instant' : 'smooth'});
+      }
+    }
+
+    function openPattern(pattern) {
+      activePattern = pattern;
+      phase = 2;
+      render(1);
+      scrollToCard();
+    }
+
+    function returnToList(direction) {
+      phase = 1;
+      render(direction, true);
+    }
+
+    function advance() {
+      if (!chapter.patterns.length) return;
+      if (phase === 1) {
+        openPattern(chapter.patterns.find(pattern => !completed.has(pattern.id)) || chapter.patterns[0]);
+        return;
+      }
+      if (phase === 3) {
+        completed.add(activePattern.id);
+        saveProgress();
+        returnToList(1);
+        announcement.textContent = `Pola ${studyText(activePattern, 'meaning')} selesai dipelajari.`;
+        return;
+      }
+      phase++;
+      render(1);
+      scrollToCard();
+    }
+
+    function goBack() {
+      if (phase === 0) return;
+      if (phase === 2) {
+        returnToList(-1);
+        return;
+      }
+      phase--;
+      render(-1);
+      scrollToCard();
+    }
+
+    makeGroupPills();
+    toggle.checked = saved.hideRomaji === true;
+    kanaToggle.checked = saved.showKana === true;
+    updateBrandMark();
+    previous.innerHTML = `${icon('left')} Sebelumnya`;
+    render();
+
+    function selectChapter(number) {
+      const selected = chapters[number - 1];
+      if (selected === chapter && phase === 0) return;
+      const direction = Math.sign(selected.number - chapter.number) || -1;
+      lastChapterByGroup.set(chapterGroup(chapter.number), chapter.number);
+      chapter = selected;
+      phase = 0;
+      activePattern = null;
+      announcement.textContent = '';
+      saveProgress();
+      render(direction);
+      if (scrollY) window.scrollTo({top: 0, behavior: 'instant'});
+    }
+
+    groupPills.addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      const group = Number(button.dataset.group);
+      if (group === chapterGroup(chapter.number)) return;
+      selectChapter(lastChapterByGroup.get(group) || 5 * group - 4);
+    });
+
+    chapterPills.addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (button) selectChapter(Number(button.dataset.chapter));
+    });
+
+    kanaToggle.addEventListener('change', () => {
+      updateBrandMark();
+      render();
+      announcement.textContent = '';
+      saveProgress();
+    });
+
+    toggle.addEventListener('change', () => {
+      content.querySelectorAll('.romaji').forEach(line => { line.hidden = toggle.checked; });
+      saveProgress();
+    });
+
+    next.addEventListener('click', advance);
+    previous.addEventListener('click', goBack);
+    function activateCardButton(button) {
+      if (button.hasAttribute('data-pattern')) {
+        openPattern(chapter.patterns[Number(button.dataset.pattern)]);
+      } else if (button.dataset.action === 'list') {
+        returnToList(-1);
+      } else if (button.dataset.action === 'next') {
+        advance();
+      }
+    }
+
+    let handledTouch = null;
+    content.addEventListener('click', event => {
+      if (event.pointerType === 'touch' && event.pointerId === handledTouch) return;
+      const button = event.target.closest('button');
+      if (button) activateCardButton(button);
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.defaultPrevented || event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.target.closest('select, input, textarea, [contenteditable="true"]')) return;
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        advance();
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        goBack();
+      }
+    });
+
+    let swipeStart = null;
+    let snapAnimation = null;
+
+    function resetDrag() {
+      if (!deck.style.transform) return;
+      const transform = deck.style.transform;
+      deck.style.removeProperty('transform');
+      if (!motion.matches) {
+        snapAnimation = deck.animate([{transform}, {transform: 'none'}], {
+          duration: 220, easing: 'cubic-bezier(.22, 1, .36, 1)'
+        });
+      }
+    }
+
+    deck.addEventListener('pointerdown', event => {
+      if (!event.isPrimary) {
+        swipeStart = null;
+        resetDrag();
+        return;
+      }
+      const button = event.target.closest('button');
+      if (event.button !== 0 || event.pointerType === 'mouse' && button) return;
+      snapAnimation?.cancel();
+      swipeStart = {id: event.pointerId, x: event.clientX, y: event.clientY, button};
+    });
+
+    window.addEventListener('pointermove', event => {
+      if (event.pointerId !== swipeStart?.id || motion.matches) return;
+      const x = event.clientX - swipeStart.x;
+      const y = event.clientY - swipeStart.y;
+      if (swipeStart.horizontal === undefined && (Math.abs(x) > 8 || Math.abs(y) > 8)) {
+        swipeStart.horizontal = Math.abs(x) > 1.4 * Math.abs(y);
+      }
+      if (swipeStart.horizontal) {
+        deck.classList.remove('card-enter');
+        const offset = Math.max(-120, Math.min(120, x * .72));
+        const angle = Math.max(-6, Math.min(6, x * .03));
+        deck.style.transform = `translateX(${offset}px) rotate(${angle}deg)`;
+      }
+    });
+
+    window.addEventListener('pointercancel', event => {
+      if (event.pointerId !== swipeStart?.id) return;
+      swipeStart = null;
+      resetDrag();
+    });
+
+    window.addEventListener('pointerup', event => {
+      if (event.pointerId !== swipeStart?.id) return;
+      const start = swipeStart;
+      swipeStart = null;
+      const horizontal = event.clientX - start.x;
+      const vertical = event.clientY - start.y;
+      const distance = Math.abs(horizontal);
+
+      if (distance >= 60 && distance >= 1.4 * Math.abs(vertical)) {
+        handledTouch = event.pointerId;
+        if (horizontal < 0 && chapter.patterns.length) advance();
+        else if (horizontal > 0 && phase > 0) goBack();
+        else resetDrag();
+      } else {
+        resetDrag();
+        if (event.pointerType === 'touch' && start.button && Math.hypot(horizontal, vertical) < 10) {
+          const end = document.elementFromPoint(event.clientX, event.clientY);
+          if (end?.closest('button') !== start.button) return;
+          handledTouch = event.pointerId;
+          activateCardButton(start.button);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
